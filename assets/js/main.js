@@ -1,5 +1,5 @@
-/* Laplace page behaviour: reveals, nav state, hero parallax, pipeline tabs,
-   count-up figures and the typed terminal. No dependencies. */
+/* Page stuff: scroll reveals, nav highlighting, the hero parallax, the pipeline
+   tabs, the counting numbers and the terminal typing itself out. Plain JS. */
 (function () {
   "use strict";
 
@@ -36,7 +36,7 @@
     revealTargets.forEach(onReveal);
   }
 
-  /* The pipeline figures live inside hidden panels, so reveal them per panel. */
+  /* Pipeline figures sit in hidden panels, so they get revealed per panel instead. */
   function primePanel(panel) {
     if (!panel || revealed.has(panel)) return;
     revealed.add(panel);
@@ -54,7 +54,7 @@
     function frame(ts) {
       if (t0 === null) t0 = ts;
       var p = Math.min((ts - t0) / dur, 1);
-      // easeOutExpo: fast start, settles precisely on the real figure
+      // easeOutExpo, so it shoots up and then lands exactly on the real number
       var e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
       el.textContent = String(Math.round(target * e));
       if (p < 1) requestAnimationFrame(frame);
@@ -65,8 +65,8 @@
 
   /* -------------------------------------------------------- candidate bars */
 
-  // Bars inside a pipeline panel wait until that panel is actually on screen,
-  // otherwise they finish their transition behind display:none.
+  // Bars in a pipeline panel have to wait until that panel is visible. Otherwise
+  // the transition runs behind display:none and you never see it.
   function fillBars(root) {
     $$("[data-bars] .cand-f", root).forEach(function (bar, i) {
       var panel = bar.closest ? bar.closest(".pipe-panel") : null;
@@ -89,7 +89,7 @@
     lines.forEach(function (l, i) { l.style.animationDelay = (i * 0.075) + "s"; });
   }
 
-  // Every terminal types itself once, independently of the reveal pass.
+  // Each terminal types itself out once. Separate from the reveal pass above.
   var terms = $$(".term");
   if (!("IntersectionObserver" in window)) {
     terms.forEach(typeTerminal);
@@ -139,10 +139,10 @@
     });
   }
 
-  /* ------------------------------------------- hero band: the two separate
+  /* ----------------------------------------------------------- hero band
 
-     The band spans the full width, so it reads better if the combatants pull
-     apart and the plate fades than if the whole block slides sideways. */
+     The band is full width, so sliding the whole thing sideways looks bad.
+     Pulling the two sides apart and fading the VS plate works much better. */
 
   var band = $("#band");
   var drifters = $$(".mon[data-drift]");
@@ -153,7 +153,7 @@
     if (!band || reduced) return;
     var h = band.offsetHeight + band.offsetTop;
     if (y > h * 1.4) {
-      if (!bandDone) { bandDone = true; }      // stop writing styles once it is gone
+      if (!bandDone) { bandDone = true; }      // scrolled past it, stop touching styles
       return;
     }
     bandDone = false;
@@ -198,13 +198,13 @@
 
   steps.forEach(function (s) {
     s.addEventListener("click", function () {
-      autoAdvance = false;                     // hand control to the reader
+      autoAdvance = false;                     // they clicked, so let them drive
       selectStep(s.getAttribute("data-step"));
     });
   });
 
-  // Walk the pipeline once on its own so the mechanism reads as a sequence,
-  // then stop and leave it as a normal tab strip.
+  // Step through the five panels once so you can tell it is a sequence, then
+  // stop and behave like a normal tab strip.
   var autoAdvance = !reduced;
   var pipe = $(".pipe");
   if (pipe && io) {
@@ -224,9 +224,9 @@
   }
   primePanel(panels[0]);
 
-  /* --------------------------------------------- hero HP bar, idle drift */
+  /* --------------------------------------------------------- hero HP bar */
 
-  // A slow, small oscillation on the foe's bar so the stage is never fully static.
+  // Nudge the foe's HP bar around every few seconds so the stage isn't dead still.
   var foeBar = document.querySelector(".mon-foe .hpfill");
   if (foeBar && !reduced) {
     var vals = [76, 64, 64, 51, 51, 76];

@@ -1,6 +1,6 @@
 /* ============================================================================
-   Laplace - a Pokemon Showdown battle AI
-   Light theme. Cool paper ground, white panels, Showdown blue.
+   Styles for the Laplace site. Everything is here, one file.
+   All the colours are the variables below, so change them there, not inline.
    ========================================================================== */
 
 :root {
@@ -131,7 +131,7 @@ code, .mono { font-family: var(--mono); }
   position: relative;
 }
 
-/* Two-column section header: title left, supporting prose right */
+/* Section headers: heading on the left, the paragraph about it on the right */
 .shead {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
@@ -257,7 +257,7 @@ code, .mono { font-family: var(--mono); }
   height: 1px;
   background: var(--horizon);
 }
-/* perspective rails on the ground, kept faint */
+/* faint vertical lines on the ground to fake some perspective */
 .band-rails {
   position: absolute;
   left: -25%; right: -25%; top: 60%; bottom: 0;
@@ -314,7 +314,7 @@ code, .mono { font-family: var(--mono); }
   50%      { transform: scaleX(.945); opacity: .7; }
 }
 
-/* the versus plate that fills the middle of the band */
+/* the VS plate in the middle */
 .versus {
   position: absolute;
   left: 50%;
@@ -384,7 +384,7 @@ code, .mono { font-family: var(--mono); }
 .hpfill.mid { background: #c8901c; }
 .hpfill.low { background: var(--bad); }
 
-/* hero copy, below the band */
+/* headline and buttons, sitting under the band */
 .hero-copy { padding: clamp(44px, 5vw, 68px) 0 0; }
 .hero-copy h1 {
   font-size: clamp(34px, 4.6vw, 56px);
@@ -419,9 +419,8 @@ code, .mono { font-family: var(--mono); }
 .btn-ghost:hover { border-color: var(--accent-2); background: var(--accent-3); color: var(--ink); }
 .btn[disabled] { opacity: .5; cursor: not-allowed; pointer-events: none; }
 
-/* At phone widths there is no room for card + sprite on both sides and a
-   plate in the middle, so the plate shrinks and the combatants pull to the
-   edges. */
+/* On a phone there isn't room for two HP cards, two sprites and the VS plate,
+   so shrink the plate and shove both sides out to the edges. */
 @media (max-width: 700px) {
   .band { height: clamp(238px, 58vw, 304px); }
   .band-in { padding: 0 14px; }
@@ -656,7 +655,8 @@ code, .mono { font-family: var(--mono); }
   overflow-x: auto;
   white-space: pre;
 }
-/* lines stay inline: the newlines inside <pre> do the breaking */
+/* keep these inline. The <pre> newlines already break the lines, and making
+   them blocks double-spaces the whole terminal. */
 .term .l { opacity: 0; }
 .term.is-typed .l { animation: line .26s steps(1, end) forwards; }
 @keyframes line { to { opacity: 1; } }
@@ -802,6 +802,9 @@ code, .mono { font-family: var(--mono); }
 .roster { display: flex; gap: 2px; align-items: center; }
 .roster img { width: 26px; height: 26px; image-rendering: pixelated; }
 
+/* minmax(0, 1fr) and not plain 1fr. A bare 1fr gets an auto minimum, and the
+   battle field has an aspect-ratio and a min-height, so it blows the column out
+   past the viewport and you get sideways scroll. Same deal on the other grids. */
 .replay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 @media (max-width: 940px) { .replay-grid { grid-template-columns: minmax(0, 1fr); } }
 
@@ -983,7 +986,7 @@ code, .mono { font-family: var(--mono); }
     transition-duration: .001ms !important;
   }
   [data-reveal] { opacity: 1; transform: none; }
-  /* the versus plate is centred with a transform, so only reset the mons */
+  /* don't reset the VS plate's transform, that's what centres it. Mons only. */
   .mon { transform: none !important; opacity: 1 !important; }
   .versus { opacity: 1 !important; }
 }

@@ -1,6 +1,6 @@
-/* Laplace replay previews.
-   Rebuilds archived Showdown battles from their protocol logs and animates them
-   with the real sprites. Only the card in view runs; everything else is idle. */
+/* The replay previews. Takes the saved Showdown battles and replays them with the
+   real sprites. Only the card you're actually looking at animates, the rest sit
+   still so this doesn't chew through CPU. */
 (function () {
   "use strict";
 
@@ -39,7 +39,7 @@
   function buildCard(r) {
     var foeSide = r.me === "p1" ? "p2" : "p1";
 
-    // rosters, in the order each side first sent them out
+    // build each side's roster in the order they first got sent out
     var roster = { p1: [], p2: [] };
     r.events.forEach(function (e) {
       if (e.t !== "in") return;
@@ -137,8 +137,8 @@
     bar.className = hpClass(v);
   };
 
-  /* Paint the opening position without consuming it, so the field is never
-     blank, not on first paint, and not in the beat after a loop restarts. */
+  /* Draw the starting position without actually consuming those events. Keeps the
+     field from flashing empty on load and again every time the loop restarts. */
   Player.prototype.seed = function () {
     var seen = {};
     for (var i = 0; i < this.r.events.length && !(seen.p1 && seen.p2); i++) {
@@ -262,7 +262,7 @@
     return p;
   });
 
-  if (reduced) return;   // leave the opening position on screen, do not animate
+  if (reduced) return;   // reduced motion: just leave turn 1 sitting there
 
   if (!("IntersectionObserver" in window)) {
     players.forEach(function (p) { p.play(); });
