@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- If you deploy anywhere other than the URL below, change it in every
+     absolute link on this page (canonical, og:url, og:image, JSON-LD, sitemap.xml). -->
+<title>Laplace: a Pokémon Showdown battle AI at 2137 Elo</title>
+<meta name="description" content="Laplace is a Gen 9 Random Battle bot for Pokémon Showdown that peaked at 2137 Elo and rank 447 in the world. It samples the opponent's hidden set, runs Monte-Carlo Tree Search across every world it might be in, and plays a mixed strategy at the root.">
+<link rel="canonical" href="https://influxtion.github.io/laplace/">
+<meta name="author" content="Jayden Shin">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#eaeef3">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Laplace">
+<meta property="og:title" content="Laplace: a Pokémon Showdown battle AI at 2137 Elo">
+<meta property="og:description" content="A Gen 9 Random Battle bot that peaked at 2137 Elo and rank 447 worldwide, built on determinized search over the opponent's hidden set.">
+<meta property="og:url" content="https://influxtion.github.io/laplace/">
+<meta property="og:image" content="https://influxtion.github.io/laplace/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Laplace, a Pokémon Showdown battle AI, 2137 peak Elo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Laplace: a Pokémon Showdown battle AI at 2137 Elo">
+<meta name="twitter:description" content="A Gen 9 Random Battle bot that peaked at 2137 Elo and rank 447 worldwide, built on determinized search.">
+<meta name="twitter:image" content="https://influxtion.github.io/laplace/assets/og.png">
+
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Laplace",
+      "alternateName": "Laplace Pokémon Showdown AI",
+      "description": "A Gen 9 Random Battle AI for Pokémon Showdown. It samples complete opponent teams consistent with everything revealed so far, runs Monte-Carlo Tree Search over each sampled world with a Rust battle engine, pools the results, vetoes known blunders, and plays a mixed strategy at the root. Peaked at 2137 Elo and rank 447 on the live ladder.",
+      "url": "https://influxtion.github.io/laplace/",
+      "codeRepository": "https://github.com/influxtion/Pokemon-Showdown-AI",
+      "programmingLanguage": ["Python", "Rust"],
+      "runtimePlatform": "Python 3.12",
+      "applicationCategory": "GameApplication",
+      "author": {
+        "@type": "Person",
+        "name": "Jayden Shin",
+        "alternateName": "influxtion",
+        "url": "https://jayden-shin.vercel.app/",
+        "email": "j86shin@uwaterloo.ca",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Waterloo"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/jayden-shin/",
+          "https://github.com/influxtion"
+        ]
+      },
+      "keywords": "Pokémon Showdown, battle AI, Monte-Carlo Tree Search, determinization, imperfect information, Random Battle, poke-engine, poke-env"
+    },
+    {
+      "@type": "WebSite",
+      "name": "Laplace",
+      "url": "https://influxtion.github.io/laplace/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How strong is Laplace on the Pokémon Showdown ladder?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Laplace peaked at 2137 Elo with roughly 81 GXE on the live Gen 9 Random Battle ladder, reaching rank 447 worldwide. That is the top 1% of active rated players, where opponents are strong humans rather than other bots."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Laplace handle hidden information?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It determinizes. Each turn it samples eight complete opponent teams, covering item, ability, moves and Tera type, drawn from real Random Battle usage counts and filtered against everything revealed so far. That filter includes Choice locks inferred from move history and Choice Scarf verdicts read off turn order."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Laplace use a neural network?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only narrowly. A small value network with 368 hand-built features, trained on self-play to predict the winner at about 70% accuracy, re-ranks near-tied candidates on roughly 5 to 10% of turns. Everything else is search."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#top">
+      <img src="assets/sprites/icon/lapras.png" alt="" width="26" height="26">
+      Laplace
+    </a>
+    <nav class="nav">
+      <a href="#overview">Overview</a>
+      <a href="#how">How it works</a>
+      <a href="#engineering">Engineering</a>
+      <a href="#replays">Replays</a>
+      <a href="#play">Play</a>
+      <a href="#author">Author</a>
+      <a class="ghost" href="https://github.com/influxtion/Pokemon-Showdown-AI" target="_blank" rel="noopener">Source</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+
+<!-- ============================================================== hero -->
+<section class="hero" id="hero">
+
+  <div class="band" id="band" aria-hidden="true">
+    <div class="band-rails"></div>
+    <div class="band-in">
+
+      <div class="mon mon-ally" data-drift="-1">
+        <div class="hpcard">
+          <div class="hpcard-top"><b>Lapras</b><span>2137 Elo</span></div>
+          <div class="hptrack"><div class="hpfill" style="width:100%"></div></div>
+        </div>
+        <img class="sprite" src="assets/sprites/back/lapras.gif" alt="Lapras" fetchpriority="high">
+        <div class="plat"></div>
+      </div>
+
+      <div class="versus" id="versus">
+        <div class="vs">VS</div>
+        <div class="fmt">Gen 9 Random Battle</div>
+      </div>
+
+      <div class="mon mon-foe" data-drift="1">
+        <div class="hpcard">
+          <div class="hpcard-top"><b>Gengar</b><span>L79</span></div>
+          <div class="hptrack"><div class="hpfill" style="width:76%"></div></div>
+        </div>
+        <img class="sprite" src="assets/sprites/front/gengar.gif" alt="Gengar" fetchpriority="high">
+        <div class="plat"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>A competitive <em>Pokémon</em> bot at the top of the human ladder and professional play.</h1>
+      <p>
+        Laplace plays Gen 9 Random Battle on Pokémon Showdown, where it peaked at 2137 Elo and
+        rank 447 worldwide. It utilizes a Monte Carlo Tree Search algorithm alongside a
+        value-net and slight randomization to win every game.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#how">How it works</a>
+        <a class="btn btn-ghost" href="#replays">Watch a game</a>
+      </div>
+    </div>
+
+    <div class="stats" data-reveal>
+      <div class="stat">
+        <span class="k">Peak Elo</span>
+        <span class="n" data-count="2137">2137</span>
+        <span class="d">Live Showdown ladder, Gen 9 Random Battle.</span>
+      </div>
+      <div class="stat">
+        <span class="k">Global rank</span>
+        <span class="n"><small>#</small><span data-count="447">447</span></span>
+        <span class="d">Top 500 in the world at peak, and the top 1% of rated players.</span>
+      </div>
+      <div class="stat">
+        <span class="k">GXE</span>
+        <span class="n" data-count="81">81</span>
+        <span class="d">Expected win rate against a random ladder opponent.</span>
+      </div>
+      <div class="stat">
+        <span class="k">Ladder games</span>
+        <span class="n" data-count="728">728</span>
+        <span class="d">All archived as a replay plus a per-turn decision trace.</span>
+      </div>
+      <div class="stat">
+        <span class="k">Views</span>
+        <span class="n"><span data-count="200">200</span><small>k+</small></span>
+        <span class="d">Across social coverage of the project.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================== overview -->
+<section class="section" id="overview">
+  <div class="wrap">
+    <div class="shead" data-reveal>
+      <div>
+        <p class="eyebrow">Overview</p>
+        <h2>Laplace</h2>
+      </div>
+      <div>
+        <p class="lede">
+          Every turn Laplace rebuilds concrete versions of the board it cannot fully see, then
+          plays each one forward with a real battle engine. A small trained value head sits on
+          top as a tie-breaker and touches maybe one turn in ten.
+        </p>
+        <p class="muted" style="font-size:14.5px; margin-bottom:0">
+          The name comes from Lapras, whose Japanese name is <span class="mono">ラプラス</span>,
+          and from Laplace's demon: the idea of something that could predict the future if it
+          knew the complete state of the world.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-3" data-reveal>
+      <div class="card">
+        <span class="ix">01 / Hidden</span>
+        <h3>Half the board is invisible</h3>
+        <p>
+          The opponent's moves, item, ability and Tera type stay hidden until they get used.
+          You have to evaluate a position you have only partly seen.
+        </p>
+      </div>
+      <div class="card">
+        <span class="ix">02 / Simultaneous</span>
+        <h3>Both players commit at once</h3>
+        <p>
+          There is no move order to exploit. Plain minimax would quietly let the opponent see
+          your choice before answering it, and every value it returned would be wrong.
+        </p>
+      </div>
+      <div class="card">
+        <span class="ix">03 / Stochastic</span>
+        <h3>Damage rolls, crits, secondaries</h3>
+        <p>
+          Even a fully known position branches on chance, so the best reply is a distribution
+          over outcomes rather than a single line.
+        </p>
+      </div>
+    </div>
+
+    <p class="max muted" style="margin-top:30px; font-size:14.5px" data-reveal>
+      What makes the guessing worth doing: Random Battle teams are not arbitrary. The format
+      builds them from a public recipe, so the space of hidden sets is large but structured,
+      and you can weight a guess by how the game actually assembles a team.
+    </p>
+  </div>
+</section>
+
+<!-- ================================================================ how -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="shead" data-reveal>
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>One turn, five steps.</h2>
+      </div>
+      <div>
+        <p class="lede">
+          Roughly one to two seconds of thinking per turn, well inside Showdown's move timer.
+          Eight sampled worlds, 150 ms of search each, across eight threads.
+        </p>
+      </div>
+    </div>
+
+    <div class="pipe" data-reveal>
+      <div class="pipe-steps" role="tablist" aria-label="Turn pipeline">
+        <button class="pipe-step is-on" role="tab" aria-selected="true" data-step="1"><em>01</em>Read the state</button>
+        <button class="pipe-step" role="tab" aria-selected="false" data-step="2"><em>02</em>Fill the unknowns</button>
+        <button class="pipe-step" role="tab" aria-selected="false" data-step="3"><em>03</em>Search each world</button>
+        <button class="pipe-step" role="tab" aria-selected="false" data-step="4"><em>04</em>Pool and guard</button>
+        <button class="pipe-step" role="tab" aria-selected="false" data-step="5"><em>05</em>Play a mixed strategy</button>
+      </div>
+
+      <div class="pipe-body">
+
+        <div class="pipe-panel is-on" data-panel="1" role="tabpanel">
+          <h3>Everything the server has revealed</h3>
+          <p>
+            <a href="https://github.com/hsahovic/poke-env" target="_blank" rel="noopener">poke-env</a>
+            keeps the observable half of the game: revealed moves, items, HP, boosts, hazards,
+            weather and field conditions. Nothing in this step is guessed.
+          </p>
+          <div class="pipe-fig">
+            <div class="cands">
+              <div class="cand"><span class="cand-n">us</span><span class="cand-n mono">Iron Hands · 82% · quarkdrive · assaultvest</span><span class="cand-v">6/6</span></div>
+              <div class="cand"><span class="cand-n">opp</span><span class="cand-n mono">Scrafty · 100% · intimidate · ?item</span><span class="cand-v">6/6</span></div>
+              <div class="cand"><span class="cand-n">field</span><span class="cand-n mono">no hazards · no weather · turn 2</span><span class="cand-v"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipe-panel" data-panel="2" role="tabpanel">
+          <h3>Sample opponent teams that are still possible</h3>
+          <p>
+            The bot draws eight complete opponent teams, with real items, abilities, moves and
+            Tera types, from Random Battle usage counts. Each one has to survive a filter
+            against everything seen so far. Some of what goes into that filter is not obvious:
+            Random Battle speeds are fixed, so an opponent that outsped when it should not have
+            is holding a Choice Scarf, and every sampled world has to give it one.
+          </p>
+          <div class="pipe-fig">
+            <div class="worlds">
+              <div class="world"><b>W1</b><span>leftovers</span><span>intimidate</span><span>tera poison</span></div>
+              <div class="world"><b>W2</b><span>choice scarf</span><span>intimidate</span><span>tera dark</span></div>
+              <div class="world"><b>W3</b><span>leftovers</span><span>shed skin</span><span>tera poison</span></div>
+              <div class="world"><b>W4</b><span>heavy-duty</span><span>intimidate</span><span>tera poison</span></div>
+              <div class="world"><b>W5</b><span>choice band</span><span>intimidate</span><span>tera fight</span></div>
+              <div class="world"><b>W6</b><span>leftovers</span><span>intimidate</span><span>tera dark</span></div>
+              <div class="world"><b>W7</b><span>assault vest</span><span>shed skin</span><span>tera poison</span></div>
+              <div class="world"><b>W8</b><span>leftovers</span><span>intimidate</span><span>tera poison</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipe-panel" data-panel="3" role="tabpanel">
+          <h3>Monte-Carlo Tree Search, once per world</h3>
+          <p>
+            Each sampled team goes to
+            <a href="https://github.com/pmariglia/poke-engine" target="_blank" rel="noopener">poke-engine</a>,
+            a fast Rust Gen 9 engine that runs about 250,000 iterations in 120 ms. Damage,
+            priority, hazards, residuals, abilities, turn order and Terastallization are all
+            modelled exactly, and MCTS handles the simultaneous turn honestly.
+          </p>
+          <div class="pipe-fig">
+            <div class="cands mono" style="color:var(--fg-2); font-size:12px; line-height:2">
+              <div>engine &nbsp; poke-engine (Rust, Gen 9 with Terastallization)</div>
+              <div>budget &nbsp; 8 worlds × 150 ms × 8 threads</div>
+              <div>volume &nbsp; <span style="color:var(--accent)">2.43M</span> node visits on a typical turn</div>
+              <div>timing &nbsp; about 1.8 s of wall clock inside a 150 s move timer</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipe-panel" data-panel="4" role="tabpanel">
+          <h3>Pool the votes, then veto the blunders</h3>
+          <p>
+            The eight rankings average into one candidate table. A handful of deterministic
+            guards then refuse known mistakes outright: a move that provably does nothing,
+            locking the last Pokémon into a status move, attacking into an ability that
+            nullifies it. The value head re-ranks only the near-tied cases where the engine's
+            evaluation is known to be weak, usually against an opponent quietly setting up.
+          </p>
+          <div class="pipe-fig">
+            <div class="cands" data-bars>
+              <div class="cand win"><span class="cand-n">Heavy Slam</span><span class="cand-t"><span class="cand-f" data-w="27"></span></span><span class="cand-v">0.27</span></div>
+              <div class="cand"><span class="cand-n">Close Combat</span><span class="cand-t"><span class="cand-f" data-w="19"></span></span><span class="cand-v">0.19</span></div>
+              <div class="cand"><span class="cand-n">Volt Switch</span><span class="cand-t"><span class="cand-f" data-w="19"></span></span><span class="cand-v">0.19</span></div>
+              <div class="cand"><span class="cand-n">Drain Punch</span><span class="cand-t"><span class="cand-f" data-w="11"></span></span><span class="cand-v">0.11</span></div>
+              <div class="cand"><span class="cand-n">Thunder Punch</span><span class="cand-t"><span class="cand-f" data-w="8"></span></span><span class="cand-v">0.08</span></div>
+            </div>
+            <p class="mono" style="margin:14px 0 0; font-size:11.5px; color:var(--fg-3); letter-spacing:.03em">
+              guards &nbsp; absorb · futility · noop · deadlock · tiebreak · mix
+            </p>
+          </div>
+        </div>
+
+        <div class="pipe-panel" data-panel="5" role="tabpanel">
+          <h3>Do not be predictable</h3>
+          <p>
+            Always clicking the single best move is exploitable. Humans learn fast, and they
+            will start switching an immunity absorber into a deterministic click. So among
+            near-tied candidates the final choice is sampled instead of fixed. Terastallization
+            is the exception, since it happens once per game and is never spent on a coin flip.
+          </p>
+          <div class="pipe-fig">
+            <p class="mono" style="margin:0; font-size:12.5px; line-height:2; color:var(--fg-2)">
+              mix_root &nbsp;&nbsp;<span style="color:var(--good)">on</span>, window 0.9<br>
+              vs Foul Play &nbsp;<span style="color:var(--ink)">57%</span> (17-13) mixed, against
+              <span style="color:var(--bad)">28.3%</span> (17-43) for a fixed pick
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================================== turn -->
+<section class="section" id="turn">
+  <div class="wrap">
+    <div class="shead" data-reveal>
+      <div>
+        <p class="eyebrow">Live analysis</p>
+        <h2>What a turn actually looks like.</h2>
+      </div>
+      <div>
+        <p class="lede">
+          <code>analyze_battle.py</code> plays one ranked game with the shipped configuration
+          and narrates it. <span class="mono">share</span> is the pooled visit count across
+          worlds, <span class="mono">worlds</span> is how many of the eight picked that move
+          outright, and <span class="mono">eval</span> is the engine's own win estimate.
+        </p>
+      </div>
+    </div>
+
+    <div class="term" data-reveal data-term>
+      <div class="term-bar"><span class="dot live"></span> analyze_battle.py, gen9randombattle</div>
+      <pre><span class="l"><span class="hd">== Turn 2 ==========================================================</span></span>
+<span class="l">  <span class="us">us</span>   Iron Hands        82% <span class="ok">##########</span><span class="dim">..</span> 6/6  quarkdrive · assaultvest</span>
+<span class="l">  <span class="op">opp</span>  Scrafty          100% <span class="ok">############</span> 6/6  intimidate · ?item</span>
+<span class="l">  <span class="hd">search</span>   8/8 worlds x 150ms x 8t  ·  2.43M visits  ·  1.8s</span>
+<span class="l">     <span class="hd">candidate                  share          worlds  eval</span></span>
+<span class="l">  <span class="us">-&gt;</span> <span class="pick">Heavy Slam</span>                 <span class="us">####</span><span class="dim">....</span>  0.27  4/8     0.57</span>
+<span class="l">     Close Combat               <span class="us">###</span><span class="dim">.....</span>  0.19  2/8     0.54</span>
+<span class="l">     Volt Switch                <span class="us">###</span><span class="dim">.....</span>  0.19  1/8     0.53</span>
+<span class="l">  <span class="hd">value</span>    net agrees: Heavy Slam 0.53, Close Combat 0.50, Volt Switch 0.50</span>
+<span class="l">  <span class="hd">guessed</span>  item unknownitem x8  ·  ability intimidate x8  ·  tera poison x8</span>
+<span class="l">  <span class="hd">inferred</span> used since switch-in: Drain Punch</span>
+<span class="l">  <span class="ok">&gt;&gt;</span> <span class="pick">plays Heavy Slam</span>  [1.8s, eval 0.55]   expects switch Misdreavus 10%</span>
+<span class="l">   <span class="dim">T2    opp Scrafty used Drain Punch -&gt; Iron Hands 82% -&gt; 64%</span></span>
+<span class="l">   <span class="dim">T2    us  Iron Hands used Heavy Slam -&gt; Scrafty 100% -&gt; 69%</span></span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== engineering -->
+<section class="section" id="engineering">
+  <div class="wrap">
+    <div class="shead" data-reveal>
+      <div>
+        <p class="eyebrow">Engineering</p>
+        <h2>Every change has to beat the old one.</h2>
+      </div>
+      <div>
+        <p class="lede">
+          Most of the work was deciding what to keep. New code plays the old code on a local
+          server, 60 games minimum, and the result settles it. Ideas that lost are written down
+          next to the ones that won.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid-3" data-reveal>
+      <div class="card">
+        <span class="ix">01 / Mine</span>
+        <h3>Cluster the losses</h3>
+        <p>
+          Every game is saved with a per-turn trace of what the search considered.
+          <code>mine_losses.py</code> groups losses into recurring signatures, using wins as a
+          control so a signature has to actually separate the two.
+        </p>
+      </div>
+      <div class="card">
+        <span class="ix">02 / Fix</span>
+        <h3>One cause, one narrow change</h3>
+        <p>
+          Each signature gets reproduced and traced to a specific flaw. One example: the engine
+          knew a full-HP recovery move would do nothing, but kept clicking it anyway, so a
+          guard now demotes any move whose outcome equals doing nothing.
+        </p>
+      </div>
+      <div class="card">
+        <span class="ix">03 / Prove</span>
+        <h3>60 games or it does not count</h3>
+        <p>
+          New code plays old code on a local server, judged on a Wilson confidence interval.
+          Feeding the search real item stats without Choice-lock modelling lost at 39%. More
+          search time on the stock evaluation did nothing at all, twice.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ replays -->
+<section class="section" id="replays">
+  <div class="wrap">
+    <div class="shead" data-reveal>
+      <div>
+        <p class="eyebrow">Replays</p>
+        <h2>Real games, real opponents.</h2>
+      </div>
+      <div>
+        <p class="lede">
+          Four rated wins against high-Elo humans, rebuilt from the archived Showdown logs.
+          These are the actual turn-by-turn records, animated from the protocol. Open the full
+          replay to step through any of them yourself.
+        </p>
+      </div>
+    </div>
+
+    <div class="replay-grid" id="replay-grid" data-reveal>
+      <noscript>
+        <p class="muted">
+          The animated previews need JavaScript. The full replays still work:
+          <a href="replays/won-battle-gen9randombattle-2644166378.html">vs schleeby</a>,
+          <a href="replays/won-battle-gen9randombattle-2649311792.html">vs Elite 4 Anubis</a>,
+          <a href="replays/won-battle-gen9randombattle-2658612332.html">vs BCena</a>,
+          <a href="replays/won-battle-gen9randombattle-2649318757.html">vs aalmeida.aamanda</a>.
+        </p>
+      </noscript>
+    </div>
+
+    <p class="muted mono" style="margin-top:26px; font-size:11.5px; letter-spacing:.05em" data-reveal>
+      Record across the archived run: <span style="color:var(--ink)">396-332</span> over 728 rated games ·
+      <span style="color:var(--ink)">46%</span> across 163 games against opponents rated 2000 and above ·
+      highest-rated opponent beaten: <span style="color:var(--warm)">2308</span>
+    </p>
+  </div>
+</section>
+
+<!-- =============================================================== play -->
+<section class="section" id="play">
+  <div class="wrap">
+    <div class="play" data-reveal>
+      <div class="play-copy">
+        <span class="badge"><span class="pulse"></span> In development</span>
+        <h2 style="font-size:clamp(25px,3vw,34px)">Play against the bot.</h2>
+        <p class="lede" style="margin-bottom:0">
+          A hosted instance you can challenge straight from the browser, with no local setup and
+          no Rust toolchain. Pick Gen 9 Random Battle, hit challenge, and play the same build
+          that laddered to 2137 while it shows you its reasoning each turn.
+        </p>
+        <div class="cta">
+          <button class="btn btn-primary" disabled>Challenge Laplace</button>
+          <a class="btn btn-ghost" href="https://github.com/influxtion/Pokemon-Showdown-AI" target="_blank" rel="noopener">
+            Run it locally
+          </a>
+        </div>
+      </div>
+      <div class="play-side">
+        <h4 class="mono" style="font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--fg-3); margin:0 0 16px">Status</h4>
+        <ul class="checklist">
+          <li class="done"><span class="mk">✓</span> Ladder client, shipped config</li>
+          <li class="done"><span class="mk">✓</span> Live per-turn analysis view</li>
+          <li class="done"><span class="mk">✓</span> Replay and trace archive</li>
+          <li><span class="mk">·</span> Persistent hosted instance</li>
+          <li><span class="mk">·</span> Browser challenge flow</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================= author -->
+<section class="section" id="author">
+  <div class="wrap">
+    <div class="author" data-reveal>
+      <img class="author-photo" src="assets/author.jpg" alt="Jayden Shin"
+           width="232" height="309" loading="lazy">
+      <div>
+        <p class="eyebrow">Author</p>
+        <h2>Jayden Shin</h2>
+        <p>
+          Jayden Shin studies Software Engineering at the University of Waterloo. Reach out if
+          you have any inquiries!
+        </p>
+        <ul class="author-links">
+          <li><a href="https://jayden-shin.vercel.app/" target="_blank" rel="noopener">Website</a></li>
+          <li><a href="https://www.linkedin.com/in/jayden-shin/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:j86shin@uwaterloo.ca">j86shin@uwaterloo.ca</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="#top" style="margin-bottom:16px">
+        <img src="assets/sprites/icon/lapras.png" alt="" width="26" height="26">
+        Laplace
+      </a>
+      <p class="colophon">
+        A Gen 9 Random Battle AI for Pokémon Showdown. Peak 2137 Elo, rank 447 worldwide.
+        Built and evaluated by Jayden Shin.
+      </p>
+      <p class="colophon mono" style="font-size:11.5px; color:var(--fg-3)">
+        Python 3.12 · poke-engine (Rust) · poke-env · PyTorch
+      </p>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <ul>
+        <li><a href="https://github.com/influxtion/Pokemon-Showdown-AI" target="_blank" rel="noopener">Source on GitHub</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#replays">Replays</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Built on</h4>
+      <ul>
+        <li><a href="https://pokemonshowdown.com/" target="_blank" rel="noopener">Pokémon Showdown</a></li>
+        <li><a href="https://github.com/pmariglia/poke-engine" target="_blank" rel="noopener">poke-engine</a></li>
+        <li><a href="https://github.com/hsahovic/poke-env" target="_blank" rel="noopener">poke-env</a></li>
+        <li><a href="https://github.com/pmariglia/foul-play" target="_blank" rel="noopener">Foul Play</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="foot-bar">
+      <span>© 2026 Jayden Shin</span>
+      <span>Sprites by the Pokémon Showdown project</span>
+      <span>Pokémon is a trademark of Nintendo, Creatures Inc. and GAME FREAK inc. This is an unaffiliated fan project.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/data/replays.js" defer></script>
+<script src="assets/js/replay.js" defer></script>
+</body>
+</html>

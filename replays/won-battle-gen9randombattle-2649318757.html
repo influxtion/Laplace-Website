@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>battle-gen9randombattle-2649318757</title>
+<style>
+    html,
+    body {
+        font-family: Verdana, sans-serif;
+        font-size: 10pt;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        padding: 12px 0;
+    }
+
+    .battle-log {
+        font-family: Verdana, sans-serif;
+        font-size: 10pt;
+    }
+
+    .battle-log-inline {
+        border: 1px solid #AAAAAA;
+        background: #EEF2F5;
+        color: black;
+        max-width: 640px;
+        margin: 0 auto 80px;
+        padding-bottom: 5px;
+    }
+
+    .battle-log .inner {
+        padding: 4px 8px 0px 8px;
+    }
+
+    .battle-log .inner-preempt {
+        padding: 0 8px 4px 8px;
+    }
+
+    .battle-log .inner-after {
+        margin-top: 0.5em;
+    }
+
+    .battle-log h2 {
+        margin: 0.5em -8px;
+        padding: 4px 8px;
+        border: 1px solid #AAAAAA;
+        background: #E0E7EA;
+        border-left: 0;
+        border-right: 0;
+        font-family: Verdana, sans-serif;
+        font-size: 13pt;
+    }
+
+    .backprop {
+        top: 0;
+    }
+
+    .battle-log .chat {
+        vertical-align: middle;
+        padding: 3px 0 3px 0;
+        font-size: 8pt;
+    }
+
+    .battle-log .chat strong {
+        color: #40576A;
+    }
+
+    .battle-log .chat em {
+        padding: 1px 4px 1px 3px;
+        color: #000000;
+        font-style: normal;
+    }
+
+    .chat.mine {
+        background: rgba(0, 0, 0, 0.05);
+        margin-left: -8px;
+        margin-right: -8px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .spoiler {
+        color: #BBBBBB;
+        background: #BBBBBB;
+        padding: 0px 3px;
+    }
+
+    .spoiler:hover,
+    .spoiler:active,
+    .spoiler-shown {
+        color: #000000;
+        background: #E2E2E2;
+        padding: 0px 3px;
+    }
+
+    .spoiler a {
+        color: #BBBBBB;
+    }
+
+    .spoiler:hover a,
+    .spoiler:active a,
+    .spoiler-shown a {
+        color: #2288CC;
+    }
+
+    .chat code,
+    .chat .spoiler:hover code,
+    .chat .spoiler:active code,
+    .chat .spoiler-shown code {
+        border: 1px solid #C0C0C0;
+        background: #EEEEEE;
+        color: black;
+        padding: 0 2px;
+    }
+
+    .chat .spoiler code {
+        border: 1px solid #CCCCCC;
+        background: #CCCCCC;
+        color: #CCCCCC;
+    }
+
+    .battle-log .rated {
+        padding: 3px 4px;
+    }
+
+    .battle-log .rated strong {
+        color: white;
+        background: #89A;
+        padding: 1px 4px;
+        border-radius: 4px;
+    }
+
+    .spacer {
+        margin-top: 0.5em;
+    }
+
+    .message-announce {
+        background: #6688AA;
+        color: white;
+        padding: 1px 4px 2px;
+    }
+
+    .message-announce a,
+    .broadcast-green a,
+    .broadcast-blue a,
+    .broadcast-red a {
+        color: #DDEEFF;
+    }
+
+    .broadcast-green {
+        background-color: #559955;
+        color: white;
+        padding: 2px 4px;
+    }
+
+    .broadcast-blue {
+        background-color: #6688AA;
+        color: white;
+        padding: 2px 4px;
+    }
+
+    .infobox {
+        border: 1px solid #6688AA;
+        padding: 2px 4px;
+    }
+
+    .infobox-limited {
+        max-height: 200px;
+        overflow: auto;
+        overflow-x: hidden;
+    }
+
+    .broadcast-red {
+        background-color: #AA5544;
+        color: white;
+        padding: 2px 4px;
+    }
+
+    .message-learn-canlearn {
+        font-weight: bold;
+        color: #228822;
+        text-decoration: underline;
+    }
+
+    .message-learn-cannotlearn {
+        font-weight: bold;
+        color: #CC2222;
+        text-decoration: underline;
+    }
+
+    .message-effect-weak {
+        font-weight: bold;
+        color: #CC2222;
+    }
+
+    .message-effect-resist {
+        font-weight: bold;
+        color: #6688AA;
+    }
+
+    .message-effect-immune {
+        font-weight: bold;
+        color: #666666;
+    }
+
+    .message-learn-list {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .message-throttle-notice,
+    .message-error {
+        color: #992222;
+    }
+
+    .message-overflow,
+    .chat small.message-overflow {
+        font-size: 0pt;
+    }
+
+    .message-overflow::before {
+        font-size: 9pt;
+        content: '...';
+    }
+
+    .subtle {
+        color: #3A4A66;
+    }
+</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+    <input type="hidden" name="replayid" value="unregisteredserver-gen8randombattle-320064" />
+    <div class="battle"></div>
+    <div class="battle-log"></div>
+    <div class="replay-controls"></div>
+    <div class="replay-controls-2"></div>
+    <h1 style="font-weight:normal;text-align:center"><strong>poke-env battle replay</strong><br />battle-gen9randombattle-2649318757<br /><a
+            href="http://pokemonshowdown.com/users/randomplayer1" class="subtle" target="_blank">influxobot</a>
+        vs. <a href="http://pokemonshowdown.com/users/randomplayer2" class="subtle"
+            target="_blank">aalmeida.aamanda</a></h1>
+    <script type="text/plain" class="battle-log-data">
+    >battle-gen9randombattle-2649318757
+|init|battle
+|title|aalmeida.aamanda vs. influxobot
+|j|☆aalmeida.aamanda
+|j|☆influxobot
+|gametype|singles
+|player|p1|aalmeida.aamanda|erika|2176
+|player|p2|influxobot|169|2132
+|gen|9
+|tier|[Gen 9] Random Battle
+|rated|
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Oinkologne|Oinkologne-F, L92, F|100/100
+|switch|p2a: Floatzel|Floatzel, L86, F|286/286
+|turn|1
+|inactive|Battle timer is ON: inactive players will automatically lose when time's up. (requested by influxobot)
+|inactive|Time left: 150 sec this turn | 150 sec total | 60 sec grace
+|
+|switch|p2a: Pecharunt|Pecharunt, L77|262/262
+|move|p1a: Oinkologne|Body Slam|p2a: Pecharunt
+|-immune|p2a: Pecharunt
+|
+|upkeep
+|turn|2
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Solgaleo|Solgaleo, L74|100/100
+|move|p2a: Pecharunt|Parting Shot|p1a: Solgaleo
+|-fail|p1a: Solgaleo|unboost|[from] ability: Full Metal Body|[of] p1a: Solgaleo
+|
+|upkeep
+|turn|3
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Solgaleo|Knock Off|p2a: Pecharunt
+|-supereffective|p2a: Pecharunt
+|-damage|p2a: Pecharunt|174/262
+|-damage|p1a: Solgaleo|84/100|[from] item: Rocky Helmet|[of] p2a: Pecharunt
+|-enditem|p2a: Pecharunt|Rocky Helmet|[from] move: Knock Off|[of] p1a: Solgaleo
+|move|p2a: Pecharunt|Shadow Ball|p1a: Solgaleo
+|-supereffective|p1a: Solgaleo
+|-damage|p1a: Solgaleo|37/100
+|
+|upkeep
+|turn|4
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p2a: Gumshoos|Gumshoos, L95, M|321/321
+|move|p1a: Solgaleo|Earthquake|p2a: Gumshoos
+|-damage|p2a: Gumshoos|229/321
+|
+|upkeep
+|turn|5
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Solgaleo|Knock Off|p2a: Gumshoos
+|-damage|p2a: Gumshoos|149/321
+|-enditem|p2a: Gumshoos|Choice Band|[from] move: Knock Off|[of] p1a: Solgaleo
+|move|p2a: Gumshoos|Earthquake|p1a: Solgaleo
+|-supereffective|p1a: Solgaleo
+|-damage|p1a: Solgaleo|0 fnt
+|faint|p1a: Solgaleo
+|
+|upkeep
+|
+|switch|p1a: Golduck|Golduck, L90, M|100/100
+|-ability|p1a: Golduck|Cloud Nine
+|turn|6
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p2a: Solgaleo|Solgaleo, L74|325/325
+|move|p1a: Golduck|Hydro Pump|p2a: Solgaleo|[miss]
+|-miss|p1a: Golduck|p2a: Solgaleo
+|
+|upkeep
+|turn|7
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Golduck|Hydro Pump|p2a: Solgaleo
+|-damage|p2a: Solgaleo|163/325
+|move|p2a: Solgaleo|Roar|p1a: Golduck
+|drag|p1a: Oinkologne|Oinkologne-F, L92, F|100/100
+|
+|-heal|p2a: Solgaleo|183/325|[from] item: Leftovers
+|upkeep
+|turn|8
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Golduck|Golduck, L90, M|100/100
+|-ability|p1a: Golduck|Cloud Nine
+|move|p2a: Solgaleo|Morning Sun|p2a: Solgaleo
+|-heal|p2a: Solgaleo|325/325
+|
+|upkeep
+|turn|9
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Golduck|Encore|p2a: Solgaleo
+|-start|p2a: Solgaleo|Encore
+|move|p2a: Solgaleo|Morning Sun|p2a: Solgaleo
+|-fail|p2a: Solgaleo|heal
+|
+|upkeep
+|turn|10
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p2a: Whiscash|Whiscash, L88, F|337/337
+|move|p1a: Golduck|Nasty Plot|p1a: Golduck
+|-boost|p1a: Golduck|spa|2
+|
+|upkeep
+|turn|11
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Golduck|Hydro Pump|p2a: Whiscash
+|-damage|p2a: Whiscash|39/337
+|move|p2a: Whiscash|Dragon Dance|p2a: Whiscash
+|-boost|p2a: Whiscash|atk|1
+|-boost|p2a: Whiscash|spe|1
+|
+|upkeep
+|turn|12
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Whiscash|Earthquake|p1a: Golduck
+|-damage|p1a: Golduck|27/100
+|-damage|p2a: Whiscash|6/337|[from] item: Life Orb
+|move|p1a: Golduck|Ice Beam|p2a: Whiscash
+|-damage|p2a: Whiscash|0 fnt
+|faint|p2a: Whiscash
+|
+|-heal|p1a: Golduck|33/100|[from] item: Leftovers
+|upkeep
+|inactive|Time left: 150 sec this turn | 150 sec total | 5 sec grace
+|
+|switch|p2a: Floatzel|Floatzel, L86, F|286/286
+|turn|13
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Floatzel|Wave Crash|p1a: Golduck
+|-resisted|p1a: Golduck
+|-damage|p1a: Golduck|7/100
+|-damage|p2a: Floatzel|261/286|[from] Recoil
+|move|p1a: Golduck|Hydro Pump|p2a: Floatzel|[miss]
+|-miss|p1a: Golduck|p2a: Floatzel
+|
+|-heal|p2a: Floatzel|278/286|[from] item: Leftovers
+|-heal|p1a: Golduck|13/100|[from] item: Leftovers
+|upkeep
+|turn|14
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Poliwrath|Poliwrath, L88, M|100/100
+|move|p2a: Floatzel|Wave Crash|p1a: Poliwrath
+|-immune|p1a: Poliwrath|[from] ability: Water Absorb
+|
+|-heal|p2a: Floatzel|286/286|[from] item: Leftovers
+|upkeep
+|turn|15
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p2a: Pecharunt|Pecharunt, L77|174/262
+|move|p1a: Poliwrath|Bulk Up|p1a: Poliwrath
+|-boost|p1a: Poliwrath|atk|1
+|-boost|p1a: Poliwrath|def|1
+|
+|upkeep
+|turn|16
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Pecharunt|Malignant Chain|p1a: Poliwrath
+|-damage|p1a: Poliwrath|73/100
+|move|p1a: Poliwrath|Liquidation|p2a: Pecharunt
+|-damage|p2a: Pecharunt|68/262
+|
+|-heal|p1a: Poliwrath|79/100|[from] item: Leftovers
+|upkeep
+|turn|17
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Pecharunt|Recover|p2a: Pecharunt
+|-heal|p2a: Pecharunt|199/262
+|move|p1a: Poliwrath|Liquidation|p2a: Pecharunt
+|-damage|p2a: Pecharunt|105/262
+|
+|-heal|p1a: Poliwrath|85/100|[from] item: Leftovers
+|upkeep
+|turn|18
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Pecharunt|Recover|p2a: Pecharunt
+|-heal|p2a: Pecharunt|236/262
+|move|p1a: Poliwrath|Liquidation|p2a: Pecharunt
+|-damage|p2a: Pecharunt|143/262
+|-unboost|p2a: Pecharunt|def|1
+|
+|-heal|p1a: Poliwrath|91/100|[from] item: Leftovers
+|upkeep
+|turn|19
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Pecharunt|Parting Shot|p1a: Poliwrath
+|-unboost|p1a: Poliwrath|atk|1
+|-unboost|p1a: Poliwrath|spa|1
+|inactive|Time left: 150 sec this turn | 150 sec total | 5 sec grace
+|
+|switch|p2a: Great Tusk|Great Tusk, L77|304/304|[from] Parting Shot
+|move|p1a: Poliwrath|Liquidation|p2a: Great Tusk
+|-supereffective|p2a: Great Tusk
+|-damage|p2a: Great Tusk|158/304
+|-unboost|p2a: Great Tusk|def|1
+|
+|-heal|p2a: Great Tusk|177/304|[from] item: Leftovers
+|-heal|p1a: Poliwrath|97/100|[from] item: Leftovers
+|upkeep
+|turn|20
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|-end|p2a: Great Tusk|Protosynthesis|[silent]
+|switch|p2a: Pecharunt|Pecharunt, L77|143/262
+|move|p1a: Poliwrath|Liquidation|p2a: Pecharunt
+|-damage|p2a: Pecharunt|79/262
+|
+|-heal|p1a: Poliwrath|100/100|[from] item: Leftovers
+|upkeep
+|turn|21
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Pecharunt|Recover|p2a: Pecharunt
+|-heal|p2a: Pecharunt|210/262
+|move|p1a: Poliwrath|Bulk Up|p1a: Poliwrath
+|-boost|p1a: Poliwrath|atk|1
+|-boost|p1a: Poliwrath|def|1
+|
+|upkeep
+|turn|22
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Pecharunt|Malignant Chain|p1a: Poliwrath
+|-damage|p1a: Poliwrath|76/100
+|-status|p1a: Poliwrath|tox
+|-start|p1a: Poliwrath|confusion|[from] ability: Poison Puppeteer|[of] p2a: Pecharunt
+|-activate|p1a: Poliwrath|confusion
+|-damage|p1a: Poliwrath|68/100 tox|[from] confusion
+|
+|-heal|p1a: Poliwrath|74/100 tox|[from] item: Leftovers
+|-damage|p1a: Poliwrath|68/100 tox|[from] psn
+|upkeep
+|turn|23
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Pecharunt|Malignant Chain|p1a: Poliwrath
+|-damage|p1a: Poliwrath|40/100 tox
+|-end|p1a: Poliwrath|confusion
+|move|p1a: Poliwrath|Liquidation|p2a: Pecharunt
+|-damage|p2a: Pecharunt|107/262
+|
+|-heal|p1a: Poliwrath|46/100 tox|[from] item: Leftovers
+|-damage|p1a: Poliwrath|34/100 tox|[from] psn
+|upkeep
+|turn|24
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Pecharunt|Recover|p2a: Pecharunt
+|-heal|p2a: Pecharunt|238/262
+|move|p1a: Poliwrath|Liquidation|p2a: Pecharunt
+|-damage|p2a: Pecharunt|145/262
+|
+|-heal|p1a: Poliwrath|40/100 tox|[from] item: Leftovers
+|-damage|p1a: Poliwrath|22/100 tox|[from] psn
+|upkeep
+|turn|25
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Pecharunt|Recover|p2a: Pecharunt
+|-heal|p2a: Pecharunt|262/262
+|move|p1a: Poliwrath|Liquidation|p2a: Pecharunt
+|-damage|p2a: Pecharunt|159/262
+|
+|-heal|p1a: Poliwrath|28/100 tox|[from] item: Leftovers
+|-damage|p1a: Poliwrath|4/100 tox|[from] psn
+|upkeep
+|turn|26
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Pecharunt|Recover|p2a: Pecharunt
+|-heal|p2a: Pecharunt|262/262
+|move|p1a: Poliwrath|Liquidation|p2a: Pecharunt
+|-damage|p2a: Pecharunt|163/262
+|
+|-heal|p1a: Poliwrath|10/100 tox|[from] item: Leftovers
+|-damage|p1a: Poliwrath|0 fnt|[from] psn
+|faint|p1a: Poliwrath
+|upkeep
+|
+|switch|p1a: Golduck|Golduck, L90, M|13/100
+|-ability|p1a: Golduck|Cloud Nine
+|turn|27
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p2a: Floatzel|Floatzel, L86, F|286/286
+|move|p1a: Golduck|Hydro Pump|p2a: Floatzel
+|-resisted|p2a: Floatzel
+|-damage|p2a: Floatzel|192/286
+|
+|-heal|p2a: Floatzel|209/286|[from] item: Leftovers
+|-heal|p1a: Golduck|19/100|[from] item: Leftovers
+|upkeep
+|turn|28
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Floatzel|Wave Crash|p1a: Golduck
+|-resisted|p1a: Golduck
+|-damage|p1a: Golduck|0 fnt
+|faint|p1a: Golduck
+|-damage|p2a: Floatzel|191/286|[from] Recoil
+|
+|-heal|p2a: Floatzel|208/286|[from] item: Leftovers
+|upkeep
+|
+|switch|p1a: Zarude|Zarude, L77|100/100
+|turn|29
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Floatzel|Ice Spinner|p1a: Zarude
+|-supereffective|p1a: Zarude
+|-damage|p1a: Zarude|57/100
+|move|p1a: Zarude|Knock Off|p2a: Floatzel
+|-damage|p2a: Floatzel|19/286
+|-enditem|p2a: Floatzel|Leftovers|[from] move: Knock Off|[of] p1a: Zarude
+|
+|upkeep
+|turn|30
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Floatzel|Ice Spinner|p1a: Zarude
+|-supereffective|p1a: Zarude
+|-damage|p1a: Zarude|16/100
+|move|p1a: Zarude|Knock Off|p2a: Floatzel
+|-damage|p2a: Floatzel|0 fnt
+|faint|p2a: Floatzel
+|
+|upkeep
+|inactive|Time left: 150 sec this turn | 150 sec total | 5 sec grace
+|
+|switch|p2a: Pecharunt|Pecharunt, L77|163/262
+|turn|31
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Zarude|Knock Off|p2a: Pecharunt
+|-supereffective|p2a: Pecharunt
+|-damage|p2a: Pecharunt|35/262
+|move|p2a: Pecharunt|Recover|p2a: Pecharunt
+|-heal|p2a: Pecharunt|166/262
+|
+|upkeep
+|turn|32
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Zarude|Knock Off|p2a: Pecharunt
+|-supereffective|p2a: Pecharunt
+|-damage|p2a: Pecharunt|32/262
+|move|p2a: Pecharunt|Malignant Chain|p1a: Zarude
+|-supereffective|p1a: Zarude
+|-damage|p1a: Zarude|0 fnt
+|faint|p1a: Zarude
+|
+|upkeep
+|
+|switch|p1a: Passimian|Passimian, L83, M|100/100
+|turn|33
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Passimian|Knock Off|p2a: Pecharunt
+|-supereffective|p2a: Pecharunt
+|-damage|p2a: Pecharunt|0 fnt
+|faint|p2a: Pecharunt
+|
+|upkeep
+|inactive|Time left: 150 sec this turn | 150 sec total | 5 sec grace
+|
+|switch|p2a: Great Tusk|Great Tusk, L77|177/304
+|turn|34
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Passimian|Bulk Up|p1a: Passimian
+|-boost|p1a: Passimian|atk|1
+|-boost|p1a: Passimian|def|1
+|move|p2a: Great Tusk|Bulk Up|p2a: Great Tusk
+|-boost|p2a: Great Tusk|atk|1
+|-boost|p2a: Great Tusk|def|1
+|
+|-heal|p2a: Great Tusk|196/304|[from] item: Leftovers
+|upkeep
+|turn|35
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Passimian|Drain Punch|p2a: Great Tusk
+|-damage|p2a: Great Tusk|124/304
+|move|p2a: Great Tusk|Bulk Up|p2a: Great Tusk
+|-boost|p2a: Great Tusk|atk|1
+|-boost|p2a: Great Tusk|def|1
+|
+|-heal|p2a: Great Tusk|143/304|[from] item: Leftovers
+|upkeep
+|turn|36
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Passimian|Bulk Up|p1a: Passimian
+|-boost|p1a: Passimian|atk|1
+|-boost|p1a: Passimian|def|1
+|move|p2a: Great Tusk|Bulk Up|p2a: Great Tusk
+|-boost|p2a: Great Tusk|atk|1
+|-boost|p2a: Great Tusk|def|1
+|
+|-heal|p2a: Great Tusk|162/304|[from] item: Leftovers
+|upkeep
+|turn|37
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Passimian|Drain Punch|p2a: Great Tusk
+|-damage|p2a: Great Tusk|98/304
+|move|p2a: Great Tusk|Earthquake|p1a: Passimian
+|-damage|p1a: Passimian|53/100
+|
+|-heal|p1a: Passimian|59/100|[from] item: Leftovers
+|-heal|p2a: Great Tusk|117/304|[from] item: Leftovers
+|upkeep
+|turn|38
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Passimian|Drain Punch|p2a: Great Tusk
+|-damage|p2a: Great Tusk|54/304
+|-heal|p1a: Passimian|70/100|[from] drain|[of] p2a: Great Tusk
+|move|p2a: Great Tusk|Earthquake|p1a: Passimian
+|-damage|p1a: Passimian|21/100
+|
+|-heal|p1a: Passimian|27/100|[from] item: Leftovers
+|-heal|p2a: Great Tusk|73/304|[from] item: Leftovers
+|upkeep
+|turn|39
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Passimian|Drain Punch|p2a: Great Tusk
+|-damage|p2a: Great Tusk|16/304
+|-heal|p1a: Passimian|37/100|[from] drain|[of] p2a: Great Tusk
+|move|p2a: Great Tusk|Earthquake|p1a: Passimian
+|-damage|p1a: Passimian|0 fnt
+|faint|p1a: Passimian
+|
+|-heal|p2a: Great Tusk|35/304|[from] item: Leftovers
+|upkeep
+|
+|switch|p1a: Oinkologne|Oinkologne-F, L92, F|100/100
+|turn|40
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|-terastallize|p2a: Great Tusk|Ground
+|move|p2a: Great Tusk|Close Combat|p1a: Oinkologne
+|-supereffective|p1a: Oinkologne
+|-damage|p1a: Oinkologne|0 fnt
+|-unboost|p2a: Great Tusk|def|1
+|-unboost|p2a: Great Tusk|spd|1
+|faint|p1a: Oinkologne
+|
+|win|influxobot
+|raw|aalmeida.aamanda's rating: 2176 &rarr; <strong>2153</strong><br />(-23 for losing)
+|raw|influxobot's rating: 2132 &rarr; <strong>2155</strong><br />(+23 for winning)
+|deinit
+    </script>
+</div>
+
+<div class="battle-log battle-log-inline" style="display:none"></div>
+
+<script>
+    let daily = Math.floor(Date.now() / 1000 / 60 / 60 / 24); document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version' + daily + '"></' + 'script>');
+</script>
+
+<p style="text-align:center"> Replay created by <a href="https://github.com/hsahovic/poke-env">poke-env</a>, with code from <a
+        href="https://github.com/smogon/pokemon-showdown"> pokemon-showdown</a>. If something goes wrong, don't hesitate
+    to open an <a href="https://github.com/hsahovic/poke-env/issues">issue!</a></p>

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>battle-gen9randombattle-2658612332</title>
+<style>
+    html,
+    body {
+        font-family: Verdana, sans-serif;
+        font-size: 10pt;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        padding: 12px 0;
+    }
+
+    .battle-log {
+        font-family: Verdana, sans-serif;
+        font-size: 10pt;
+    }
+
+    .battle-log-inline {
+        border: 1px solid #AAAAAA;
+        background: #EEF2F5;
+        color: black;
+        max-width: 640px;
+        margin: 0 auto 80px;
+        padding-bottom: 5px;
+    }
+
+    .battle-log .inner {
+        padding: 4px 8px 0px 8px;
+    }
+
+    .battle-log .inner-preempt {
+        padding: 0 8px 4px 8px;
+    }
+
+    .battle-log .inner-after {
+        margin-top: 0.5em;
+    }
+
+    .battle-log h2 {
+        margin: 0.5em -8px;
+        padding: 4px 8px;
+        border: 1px solid #AAAAAA;
+        background: #E0E7EA;
+        border-left: 0;
+        border-right: 0;
+        font-family: Verdana, sans-serif;
+        font-size: 13pt;
+    }
+
+    .backprop {
+        top: 0;
+    }
+
+    .battle-log .chat {
+        vertical-align: middle;
+        padding: 3px 0 3px 0;
+        font-size: 8pt;
+    }
+
+    .battle-log .chat strong {
+        color: #40576A;
+    }
+
+    .battle-log .chat em {
+        padding: 1px 4px 1px 3px;
+        color: #000000;
+        font-style: normal;
+    }
+
+    .chat.mine {
+        background: rgba(0, 0, 0, 0.05);
+        margin-left: -8px;
+        margin-right: -8px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .spoiler {
+        color: #BBBBBB;
+        background: #BBBBBB;
+        padding: 0px 3px;
+    }
+
+    .spoiler:hover,
+    .spoiler:active,
+    .spoiler-shown {
+        color: #000000;
+        background: #E2E2E2;
+        padding: 0px 3px;
+    }
+
+    .spoiler a {
+        color: #BBBBBB;
+    }
+
+    .spoiler:hover a,
+    .spoiler:active a,
+    .spoiler-shown a {
+        color: #2288CC;
+    }
+
+    .chat code,
+    .chat .spoiler:hover code,
+    .chat .spoiler:active code,
+    .chat .spoiler-shown code {
+        border: 1px solid #C0C0C0;
+        background: #EEEEEE;
+        color: black;
+        padding: 0 2px;
+    }
+
+    .chat .spoiler code {
+        border: 1px solid #CCCCCC;
+        background: #CCCCCC;
+        color: #CCCCCC;
+    }
+
+    .battle-log .rated {
+        padding: 3px 4px;
+    }
+
+    .battle-log .rated strong {
+        color: white;
+        background: #89A;
+        padding: 1px 4px;
+        border-radius: 4px;
+    }
+
+    .spacer {
+        margin-top: 0.5em;
+    }
+
+    .message-announce {
+        background: #6688AA;
+        color: white;
+        padding: 1px 4px 2px;
+    }
+
+    .message-announce a,
+    .broadcast-green a,
+    .broadcast-blue a,
+    .broadcast-red a {
+        color: #DDEEFF;
+    }
+
+    .broadcast-green {
+        background-color: #559955;
+        color: white;
+        padding: 2px 4px;
+    }
+
+    .broadcast-blue {
+        background-color: #6688AA;
+        color: white;
+        padding: 2px 4px;
+    }
+
+    .infobox {
+        border: 1px solid #6688AA;
+        padding: 2px 4px;
+    }
+
+    .infobox-limited {
+        max-height: 200px;
+        overflow: auto;
+        overflow-x: hidden;
+    }
+
+    .broadcast-red {
+        background-color: #AA5544;
+        color: white;
+        padding: 2px 4px;
+    }
+
+    .message-learn-canlearn {
+        font-weight: bold;
+        color: #228822;
+        text-decoration: underline;
+    }
+
+    .message-learn-cannotlearn {
+        font-weight: bold;
+        color: #CC2222;
+        text-decoration: underline;
+    }
+
+    .message-effect-weak {
+        font-weight: bold;
+        color: #CC2222;
+    }
+
+    .message-effect-resist {
+        font-weight: bold;
+        color: #6688AA;
+    }
+
+    .message-effect-immune {
+        font-weight: bold;
+        color: #666666;
+    }
+
+    .message-learn-list {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .message-throttle-notice,
+    .message-error {
+        color: #992222;
+    }
+
+    .message-overflow,
+    .chat small.message-overflow {
+        font-size: 0pt;
+    }
+
+    .message-overflow::before {
+        font-size: 9pt;
+        content: '...';
+    }
+
+    .subtle {
+        color: #3A4A66;
+    }
+</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+    <input type="hidden" name="replayid" value="unregisteredserver-gen8randombattle-320064" />
+    <div class="battle"></div>
+    <div class="battle-log"></div>
+    <div class="replay-controls"></div>
+    <div class="replay-controls-2"></div>
+    <h1 style="font-weight:normal;text-align:center"><strong>poke-env battle replay</strong><br />battle-gen9randombattle-2658612332<br /><a
+            href="http://pokemonshowdown.com/users/randomplayer1" class="subtle" target="_blank">influxobot</a>
+        vs. <a href="http://pokemonshowdown.com/users/randomplayer2" class="subtle"
+            target="_blank">BCena</a></h1>
+    <script type="text/plain" class="battle-log-data">
+    >battle-gen9randombattle-2658612332
+|init|battle
+|title|influxobot vs. BCena
+|j|☆influxobot
+|j|☆BCena
+|gametype|singles
+|player|p1|influxobot|2|2093
+|player|p2|BCena|red|2171
+|gen|9
+|tier|[Gen 9] Random Battle
+|rated|
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Bastiodon|Bastiodon, L89, F|252/252
+|switch|p2a: Zekrom|Zekrom, L71|100/100
+|-ability|p2a: Zekrom|Teravolt
+|turn|1
+|inactive|Battle timer is ON: inactive players will automatically lose when time's up. (requested by influxobot)
+|inactive|Time left: 150 sec this turn | 150 sec total | 60 sec grace
+|
+|switch|p2a: Ludicolo|Ludicolo, L90, F|100/100
+|move|p1a: Bastiodon|Foul Play|p2a: Ludicolo
+|-damage|p2a: Ludicolo|85/100
+|
+|upkeep
+|turn|2
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|-terastallize|p1a: Bastiodon|Fighting
+|move|p2a: Ludicolo|Giga Drain|p1a: Bastiodon
+|-damage|p1a: Bastiodon|171/252
+|-heal|p2a: Ludicolo|99/100|[from] drain|[of] p1a: Bastiodon
+|move|p1a: Bastiodon|Iron Defense|p1a: Bastiodon
+|-boost|p1a: Bastiodon|def|2
+|
+|upkeep
+|turn|3
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Ludicolo|Giga Drain|p1a: Bastiodon
+|-damage|p1a: Bastiodon|77/252
+|-heal|p2a: Ludicolo|100/100|[from] drain|[of] p1a: Bastiodon
+|move|p1a: Bastiodon|Body Press|p2a: Ludicolo
+|-damage|p2a: Ludicolo|0 fnt
+|faint|p2a: Ludicolo
+|
+|upkeep
+|
+|switch|p2a: Slither Wing|Slither Wing, L81|100/100
+|-enditem|p2a: Slither Wing|Booster Energy
+|-activate|p2a: Slither Wing|ability: Protosynthesis|[fromitem]
+|-start|p2a: Slither Wing|protosynthesisatk
+|turn|4
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Slither Wing|Acrobatics|p1a: Bastiodon
+|-supereffective|p1a: Bastiodon
+|-damage|p1a: Bastiodon|9/252
+|move|p1a: Bastiodon|Rest|p1a: Bastiodon
+|-status|p1a: Bastiodon|slp|[from] move: Rest
+|-heal|p1a: Bastiodon|252/252 slp|[silent]
+|-enditem|p1a: Bastiodon|Chesto Berry|[eat]
+|-curestatus|p1a: Bastiodon|slp|[msg]
+|
+|upkeep
+|turn|5
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Slither Wing|Bulk Up|p2a: Slither Wing
+|-boost|p2a: Slither Wing|atk|1
+|-boost|p2a: Slither Wing|def|1
+|move|p1a: Bastiodon|Body Press|p2a: Slither Wing
+|-resisted|p2a: Slither Wing
+|-damage|p2a: Slither Wing|57/100
+|
+|upkeep
+|turn|6
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Slither Wing|Acrobatics|p1a: Bastiodon
+|-supereffective|p1a: Bastiodon
+|-damage|p1a: Bastiodon|152/252
+|move|p1a: Bastiodon|Body Press|p2a: Slither Wing
+|-resisted|p2a: Slither Wing
+|-crit|p2a: Slither Wing
+|-damage|p2a: Slither Wing|0 fnt
+|faint|p2a: Slither Wing
+|-end|p2a: Slither Wing|Protosynthesis|[silent]
+|
+|upkeep
+|
+|switch|p2a: Azumarill|Azumarill, L82, M|100/100
+|turn|7
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Azumarill|Play Rough|p1a: Bastiodon
+|-supereffective|p1a: Bastiodon
+|-damage|p1a: Bastiodon|62/252
+|move|p1a: Bastiodon|Body Press|p2a: Azumarill
+|-resisted|p2a: Azumarill
+|-damage|p2a: Azumarill|45/100
+|
+|upkeep
+|turn|8
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Houndstone|Houndstone, L86, M|264/264
+|move|p2a: Azumarill|Play Rough|p1a: Houndstone|[miss]
+|-miss|p2a: Azumarill|p1a: Houndstone
+|
+|upkeep
+|turn|9
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Houndstone|Poltergeist|p2a: Azumarill
+|-activate|p2a: Azumarill|move: Poltergeist|Choice Band
+|-damage|p2a: Azumarill|0 fnt
+|faint|p2a: Azumarill
+|
+|upkeep
+|
+|switch|p2a: Zekrom|Zekrom, L71|100/100
+|-ability|p2a: Zekrom|Teravolt
+|turn|10
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Zekrom|Dragon Dance|p2a: Zekrom
+|-boost|p2a: Zekrom|atk|1
+|-boost|p2a: Zekrom|spe|1
+|move|p1a: Houndstone|Poltergeist|p2a: Zekrom
+|-activate|p2a: Zekrom|move: Poltergeist|Leftovers
+|-damage|p2a: Zekrom|55/100
+|
+|-heal|p2a: Zekrom|62/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Zekrom|Outrage|p1a: Houndstone
+|-damage|p1a: Houndstone|78/264
+|move|p1a: Houndstone|Poltergeist|p2a: Zekrom
+|-activate|p2a: Zekrom|move: Poltergeist|Leftovers
+|-damage|p2a: Zekrom|19/100
+|
+|-heal|p2a: Zekrom|26/100|[from] item: Leftovers
+|-heal|p1a: Houndstone|94/264|[from] item: Leftovers
+|upkeep
+|turn|12
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Zekrom|Outrage|p1a: Houndstone|[from] lockedmove
+|-damage|p1a: Houndstone|0 fnt
+|faint|p1a: Houndstone
+|
+|-heal|p2a: Zekrom|32/100|[from] item: Leftovers
+|upkeep
+|inactive|Time left: 150 sec this turn | 150 sec total | 5 sec grace
+|
+|switch|p1a: Passimian|Passimian, L83, F|302/302
+|turn|13
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Passimian|Close Combat|p2a: Zekrom
+|-damage|p2a: Zekrom|0 fnt
+|-unboost|p1a: Passimian|def|1
+|-unboost|p1a: Passimian|spd|1
+|faint|p2a: Zekrom
+|
+|upkeep
+|
+|switch|p2a: Eiscue|Eiscue, L88, F|100/100
+|turn|14
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Lanturn|Lanturn, L89, M|367/367
+|move|p2a: Eiscue|Belly Drum|p2a: Eiscue
+|-damage|p2a: Eiscue|50/100
+|-setboost|p2a: Eiscue|atk|6|[from] move: Belly Drum
+|-enditem|p2a: Eiscue|Sitrus Berry|[eat]
+|-heal|p2a: Eiscue|75/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|15
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Lanturn|Scald|p2a: Eiscue
+|-damage|p2a: Eiscue|48/100
+|move|p2a: Eiscue|Ice Spinner|p1a: Lanturn
+|-resisted|p1a: Lanturn
+|-damage|p1a: Lanturn|160/367
+|
+|upkeep
+|turn|16
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Lanturn|Scald|p2a: Eiscue
+|-damage|p2a: Eiscue|21/100
+|-status|p2a: Eiscue|brn
+|move|p2a: Eiscue|Ice Spinner|p1a: Lanturn
+|-resisted|p1a: Lanturn
+|-damage|p1a: Lanturn|62/367
+|
+|-damage|p2a: Eiscue|15/100 brn|[from] brn
+|upkeep
+|turn|17
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Lanturn|Thunderbolt|p2a: Eiscue
+|-damage|p2a: Eiscue|0 fnt
+|faint|p2a: Eiscue
+|
+|upkeep
+|
+|switch|p2a: Mienshao|Mienshao, L83, F|100/100
+|turn|18
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Skarmory|Skarmory, L80, F|235/235
+|move|p2a: Mienshao|Swords Dance|p2a: Mienshao
+|-boost|p2a: Mienshao|atk|2
+|
+|upkeep
+|turn|19
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Mienshao|Knock Off|p1a: Skarmory
+|-damage|p1a: Skarmory|83/235
+|-enditem|p1a: Skarmory|Leftovers|[from] move: Knock Off|[of] p2a: Mienshao
+|-damage|p2a: Mienshao|91/100|[from] item: Life Orb
+|move|p1a: Skarmory|Brave Bird|p2a: Mienshao
+|-supereffective|p2a: Mienshao
+|-damage|p2a: Mienshao|0 fnt
+|faint|p2a: Mienshao
+|-damage|p1a: Skarmory|10/235|[from] Recoil
+|
+|win|influxobot
+|raw|influxobot's rating: 2093 &rarr; <strong>2117</strong><br />(+24 for winning)
+|raw|BCena's rating: 2171 &rarr; <strong>2147</strong><br />(-24 for losing)
+|deinit
+    </script>
+</div>
+
+<div class="battle-log battle-log-inline" style="display:none"></div>
+
+<script>
+    let daily = Math.floor(Date.now() / 1000 / 60 / 60 / 24); document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version' + daily + '"></' + 'script>');
+</script>
+
+<p style="text-align:center"> Replay created by <a href="https://github.com/hsahovic/poke-env">poke-env</a>, with code from <a
+        href="https://github.com/smogon/pokemon-showdown"> pokemon-showdown</a>. If something goes wrong, don't hesitate
+    to open an <a href="https://github.com/hsahovic/poke-env/issues">issue!</a></p>

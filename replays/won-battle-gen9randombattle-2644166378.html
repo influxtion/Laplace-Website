@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>battle-gen9randombattle-2644166378</title>
+<style>
+    html,
+    body {
+        font-family: Verdana, sans-serif;
+        font-size: 10pt;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        padding: 12px 0;
+    }
+
+    .battle-log {
+        font-family: Verdana, sans-serif;
+        font-size: 10pt;
+    }
+
+    .battle-log-inline {
+        border: 1px solid #AAAAAA;
+        background: #EEF2F5;
+        color: black;
+        max-width: 640px;
+        margin: 0 auto 80px;
+        padding-bottom: 5px;
+    }
+
+    .battle-log .inner {
+        padding: 4px 8px 0px 8px;
+    }
+
+    .battle-log .inner-preempt {
+        padding: 0 8px 4px 8px;
+    }
+
+    .battle-log .inner-after {
+        margin-top: 0.5em;
+    }
+
+    .battle-log h2 {
+        margin: 0.5em -8px;
+        padding: 4px 8px;
+        border: 1px solid #AAAAAA;
+        background: #E0E7EA;
+        border-left: 0;
+        border-right: 0;
+        font-family: Verdana, sans-serif;
+        font-size: 13pt;
+    }
+
+    .backprop {
+        top: 0;
+    }
+
+    .battle-log .chat {
+        vertical-align: middle;
+        padding: 3px 0 3px 0;
+        font-size: 8pt;
+    }
+
+    .battle-log .chat strong {
+        color: #40576A;
+    }
+
+    .battle-log .chat em {
+        padding: 1px 4px 1px 3px;
+        color: #000000;
+        font-style: normal;
+    }
+
+    .chat.mine {
+        background: rgba(0, 0, 0, 0.05);
+        margin-left: -8px;
+        margin-right: -8px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .spoiler {
+        color: #BBBBBB;
+        background: #BBBBBB;
+        padding: 0px 3px;
+    }
+
+    .spoiler:hover,
+    .spoiler:active,
+    .spoiler-shown {
+        color: #000000;
+        background: #E2E2E2;
+        padding: 0px 3px;
+    }
+
+    .spoiler a {
+        color: #BBBBBB;
+    }
+
+    .spoiler:hover a,
+    .spoiler:active a,
+    .spoiler-shown a {
+        color: #2288CC;
+    }
+
+    .chat code,
+    .chat .spoiler:hover code,
+    .chat .spoiler:active code,
+    .chat .spoiler-shown code {
+        border: 1px solid #C0C0C0;
+        background: #EEEEEE;
+        color: black;
+        padding: 0 2px;
+    }
+
+    .chat .spoiler code {
+        border: 1px solid #CCCCCC;
+        background: #CCCCCC;
+        color: #CCCCCC;
+    }
+
+    .battle-log .rated {
+        padding: 3px 4px;
+    }
+
+    .battle-log .rated strong {
+        color: white;
+        background: #89A;
+        padding: 1px 4px;
+        border-radius: 4px;
+    }
+
+    .spacer {
+        margin-top: 0.5em;
+    }
+
+    .message-announce {
+        background: #6688AA;
+        color: white;
+        padding: 1px 4px 2px;
+    }
+
+    .message-announce a,
+    .broadcast-green a,
+    .broadcast-blue a,
+    .broadcast-red a {
+        color: #DDEEFF;
+    }
+
+    .broadcast-green {
+        background-color: #559955;
+        color: white;
+        padding: 2px 4px;
+    }
+
+    .broadcast-blue {
+        background-color: #6688AA;
+        color: white;
+        padding: 2px 4px;
+    }
+
+    .infobox {
+        border: 1px solid #6688AA;
+        padding: 2px 4px;
+    }
+
+    .infobox-limited {
+        max-height: 200px;
+        overflow: auto;
+        overflow-x: hidden;
+    }
+
+    .broadcast-red {
+        background-color: #AA5544;
+        color: white;
+        padding: 2px 4px;
+    }
+
+    .message-learn-canlearn {
+        font-weight: bold;
+        color: #228822;
+        text-decoration: underline;
+    }
+
+    .message-learn-cannotlearn {
+        font-weight: bold;
+        color: #CC2222;
+        text-decoration: underline;
+    }
+
+    .message-effect-weak {
+        font-weight: bold;
+        color: #CC2222;
+    }
+
+    .message-effect-resist {
+        font-weight: bold;
+        color: #6688AA;
+    }
+
+    .message-effect-immune {
+        font-weight: bold;
+        color: #666666;
+    }
+
+    .message-learn-list {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .message-throttle-notice,
+    .message-error {
+        color: #992222;
+    }
+
+    .message-overflow,
+    .chat small.message-overflow {
+        font-size: 0pt;
+    }
+
+    .message-overflow::before {
+        font-size: 9pt;
+        content: '...';
+    }
+
+    .subtle {
+        color: #3A4A66;
+    }
+</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+    <input type="hidden" name="replayid" value="unregisteredserver-gen8randombattle-320064" />
+    <div class="battle"></div>
+    <div class="battle-log"></div>
+    <div class="replay-controls"></div>
+    <div class="replay-controls-2"></div>
+    <h1 style="font-weight:normal;text-align:center"><strong>poke-env battle replay</strong><br />battle-gen9randombattle-2644166378<br /><a
+            href="http://pokemonshowdown.com/users/randomplayer1" class="subtle" target="_blank">influxobot</a>
+        vs. <a href="http://pokemonshowdown.com/users/randomplayer2" class="subtle"
+            target="_blank">schleeby</a></h1>
+    <script type="text/plain" class="battle-log-data">
+    >battle-gen9randombattle-2644166378
+|init|battle
+|title|influxobot vs. schleeby
+|badge|p2|bronze|gen9randombattle|100-10
+|uhtml|medal-msg|<div class="broadcast-blue">Curious what those medals under the avatar are? PS now has Ladder Seasons! For more information, check out the <a href="https://www.smogon.com/forums/threads/3740067/">thread on Smogon.</a></div>
+|j|☆influxobot
+|j|☆schleeby
+|gametype|singles
+|player|p1|influxobot|265|2052
+|player|p2|schleeby|rosa|2308
+|gen|9
+|tier|[Gen 9] Random Battle
+|rated|
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Ampharos|Ampharos, L88, F|302/302
+|switch|p2a: Giratina|Giratina, L75|100/100
+|-ability|p2a: Giratina|Pressure
+|turn|1
+|inactive|Battle timer is ON: inactive players will automatically lose when time's up. (requested by influxobot)
+|inactive|Time left: 150 sec this turn | 150 sec total | 60 sec grace
+|
+|switch|p2a: Ting-Lu|Ting-Lu, L78|100/100
+|-ability|p2a: Ting-Lu|Vessel of Ruin
+|move|p1a: Ampharos|Volt Switch|p2a: Ting-Lu
+|-immune|p2a: Ting-Lu
+|
+|upkeep
+|turn|2
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Baxcalibur|Baxcalibur, L75, F|295/295
+|move|p2a: Ting-Lu|Stealth Rock|p1a: Baxcalibur
+|-sidestart|p1: influxobot|move: Stealth Rock
+|
+|upkeep
+|turn|3
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p2a: Regirock|Regirock, L83|100/100
+|move|p1a: Baxcalibur|Icicle Spear|p2a: Regirock
+|-damage|p2a: Regirock|95/100
+|-damage|p2a: Regirock|89/100
+|-damage|p2a: Regirock|83/100
+|-damage|p2a: Regirock|77/100
+|-damage|p2a: Regirock|71/100
+|-hitcount|p2a: Regirock|5
+|
+|upkeep
+|turn|4
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Ampharos|Ampharos, L88, F|302/302
+|-damage|p1a: Ampharos|265/302|[from] Stealth Rock
+|move|p2a: Regirock|Stone Edge|p1a: Ampharos
+|-damage|p1a: Ampharos|157/302
+|
+|upkeep
+|turn|5
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p2a: Giratina|Giratina, L75|100/100
+|-ability|p2a: Giratina|Pressure
+|move|p1a: Ampharos|Dazzling Gleam|p2a: Giratina
+|-supereffective|p2a: Giratina
+|-damage|p2a: Giratina|44/100
+|
+|-heal|p2a: Giratina|50/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p2a: Lanturn|Lanturn, L89, M|100/100
+|move|p1a: Ampharos|Dazzling Gleam|p2a: Lanturn
+|-damage|p2a: Lanturn|71/100
+|
+|-heal|p2a: Lanturn|77/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Lanturn|Thunder Wave|p1a: Ampharos
+|-immune|p1a: Ampharos
+|move|p1a: Ampharos|Dazzling Gleam|p2a: Lanturn
+|-damage|p2a: Lanturn|48/100
+|
+|-heal|p2a: Lanturn|54/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Lanturn|Scald|p1a: Ampharos
+|-damage|p1a: Ampharos|79/302
+|move|p1a: Ampharos|Dazzling Gleam|p2a: Lanturn
+|-damage|p2a: Lanturn|26/100
+|
+|-heal|p2a: Lanturn|32/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Lanturn|Scald|p1a: Ampharos
+|-damage|p1a: Ampharos|10/302
+|move|p1a: Ampharos|Dazzling Gleam|p2a: Lanturn
+|-damage|p2a: Lanturn|0 fnt
+|faint|p2a: Lanturn
+|
+|upkeep
+|
+|switch|p2a: Giratina|Giratina, L75|50/100
+|-ability|p2a: Giratina|Pressure
+|turn|10
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Zacian|Zacian-Crowned, L64|225/225
+|-damage|p1a: Zacian|211/225|[from] Stealth Rock
+|-ability|p1a: Zacian|Intrepid Sword|boost
+|-boost|p1a: Zacian|atk|1
+|move|p2a: Giratina|Shadow Ball|p1a: Zacian
+|-damage|p1a: Zacian|133/225
+|-unboost|p1a: Zacian|spd|1
+|
+|-heal|p2a: Giratina|56/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Zacian|Play Rough|p2a: Giratina
+|-supereffective|p2a: Giratina
+|-damage|p2a: Giratina|0 fnt
+|faint|p2a: Giratina
+|
+|upkeep
+|
+|switch|p2a: Ting-Lu|Ting-Lu, L78|100/100
+|-ability|p2a: Ting-Lu|Vessel of Ruin
+|turn|12
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Great Tusk|Great Tusk, L77|304/304
+|-damage|p1a: Great Tusk|295/304|[from] Stealth Rock
+|-enditem|p1a: Great Tusk|Booster Energy
+|-activate|p1a: Great Tusk|ability: Protosynthesis|[fromitem]
+|-start|p1a: Great Tusk|protosynthesisatk
+|move|p2a: Ting-Lu|Earthquake|p1a: Great Tusk
+|-damage|p1a: Great Tusk|213/304
+|
+|upkeep
+|turn|13
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Great Tusk|Rapid Spin|p2a: Ting-Lu
+|-damage|p2a: Ting-Lu|89/100
+|-boost|p1a: Great Tusk|spe|1
+|-sideend|p1: influxobot|Stealth Rock|[from] move: Rapid Spin|[of] p1a: Great Tusk
+|move|p2a: Ting-Lu|Earthquake|p1a: Great Tusk
+|-damage|p1a: Great Tusk|126/304
+|
+|-heal|p2a: Ting-Lu|95/100|[from] item: Leftovers
+|upkeep
+|turn|14
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Great Tusk|Bulk Up|p1a: Great Tusk
+|-boost|p1a: Great Tusk|atk|1
+|-boost|p1a: Great Tusk|def|1
+|move|p2a: Ting-Lu|Stealth Rock|p1a: Great Tusk
+|-sidestart|p1: influxobot|move: Stealth Rock
+|
+|-heal|p2a: Ting-Lu|100/100|[from] item: Leftovers
+|upkeep
+|turn|15
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Great Tusk|Earthquake|p2a: Ting-Lu
+|-damage|p2a: Ting-Lu|48/100
+|move|p2a: Ting-Lu|Earthquake|p1a: Great Tusk
+|-damage|p1a: Great Tusk|69/304
+|
+|-heal|p2a: Ting-Lu|54/100|[from] item: Leftovers
+|upkeep
+|turn|16
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Great Tusk|Earthquake|p2a: Ting-Lu
+|-damage|p2a: Ting-Lu|9/100
+|move|p2a: Ting-Lu|Earthquake|p1a: Great Tusk
+|-damage|p1a: Great Tusk|14/304
+|
+|-heal|p2a: Ting-Lu|16/100|[from] item: Leftovers
+|upkeep
+|turn|17
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Great Tusk|Rapid Spin|p2a: Ting-Lu
+|-damage|p2a: Ting-Lu|0 fnt
+|-boost|p1a: Great Tusk|spe|1
+|-sideend|p1: influxobot|Stealth Rock|[from] move: Rapid Spin|[of] p1a: Great Tusk
+|faint|p2a: Ting-Lu
+|
+|upkeep
+|
+|switch|p2a: Walking Wake|Walking Wake, L79|100/100
+|turn|18
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Great Tusk|Close Combat|p2a: Walking Wake
+|-damage|p2a: Walking Wake|13/100
+|-unboost|p1a: Great Tusk|def|1
+|-unboost|p1a: Great Tusk|spd|1
+|move|p2a: Walking Wake|Hydro Steam|p1a: Great Tusk
+|-supereffective|p1a: Great Tusk
+|-damage|p1a: Great Tusk|0 fnt
+|faint|p1a: Great Tusk
+|-end|p1a: Great Tusk|Protosynthesis|[silent]
+|-damage|p2a: Walking Wake|3/100|[from] item: Life Orb
+|
+|upkeep
+|inactive|Time left: 150 sec this turn | 150 sec total | 5 sec grace
+|
+|switch|p1a: Zacian|Zacian-Crowned, L64|133/225
+|turn|19
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Ampharos|Ampharos, L88, F|10/302
+|move|p2a: Walking Wake|Hydro Steam|p1a: Ampharos
+|-damage|p1a: Ampharos|0 fnt
+|faint|p1a: Ampharos
+|-damage|p2a: Walking Wake|0 fnt|[from] item: Life Orb
+|faint|p2a: Walking Wake
+|-end|p2a: Walking Wake|Protosynthesis|[silent]
+|
+|upkeep
+|inactive|Time left: 150 sec this turn | 150 sec total | 5 sec grace
+|-message|schleeby forfeited.
+|
+|win|influxobot
+|raw|influxobot's rating: 2052 &rarr; <strong>2085</strong><br />(+33 for winning)
+|raw|schleeby's rating: 2308 &rarr; <strong>2275</strong><br />(-33 for losing)
+|deinit
+    </script>
+</div>
+
+<div class="battle-log battle-log-inline" style="display:none"></div>
+
+<script>
+    let daily = Math.floor(Date.now() / 1000 / 60 / 60 / 24); document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version' + daily + '"></' + 'script>');
+</script>
+
+<p style="text-align:center"> Replay created by <a href="https://github.com/hsahovic/poke-env">poke-env</a>, with code from <a
+        href="https://github.com/smogon/pokemon-showdown"> pokemon-showdown</a>. If something goes wrong, don't hesitate
+    to open an <a href="https://github.com/hsahovic/poke-env/issues">issue!</a></p>

@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<meta charset="utf-8" />
+<!-- version 1 -->
+<title>battle-gen9randombattle-2649311792</title>
+<style>
+    html,
+    body {
+        font-family: Verdana, sans-serif;
+        font-size: 10pt;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        padding: 12px 0;
+    }
+
+    .battle-log {
+        font-family: Verdana, sans-serif;
+        font-size: 10pt;
+    }
+
+    .battle-log-inline {
+        border: 1px solid #AAAAAA;
+        background: #EEF2F5;
+        color: black;
+        max-width: 640px;
+        margin: 0 auto 80px;
+        padding-bottom: 5px;
+    }
+
+    .battle-log .inner {
+        padding: 4px 8px 0px 8px;
+    }
+
+    .battle-log .inner-preempt {
+        padding: 0 8px 4px 8px;
+    }
+
+    .battle-log .inner-after {
+        margin-top: 0.5em;
+    }
+
+    .battle-log h2 {
+        margin: 0.5em -8px;
+        padding: 4px 8px;
+        border: 1px solid #AAAAAA;
+        background: #E0E7EA;
+        border-left: 0;
+        border-right: 0;
+        font-family: Verdana, sans-serif;
+        font-size: 13pt;
+    }
+
+    .backprop {
+        top: 0;
+    }
+
+    .battle-log .chat {
+        vertical-align: middle;
+        padding: 3px 0 3px 0;
+        font-size: 8pt;
+    }
+
+    .battle-log .chat strong {
+        color: #40576A;
+    }
+
+    .battle-log .chat em {
+        padding: 1px 4px 1px 3px;
+        color: #000000;
+        font-style: normal;
+    }
+
+    .chat.mine {
+        background: rgba(0, 0, 0, 0.05);
+        margin-left: -8px;
+        margin-right: -8px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .spoiler {
+        color: #BBBBBB;
+        background: #BBBBBB;
+        padding: 0px 3px;
+    }
+
+    .spoiler:hover,
+    .spoiler:active,
+    .spoiler-shown {
+        color: #000000;
+        background: #E2E2E2;
+        padding: 0px 3px;
+    }
+
+    .spoiler a {
+        color: #BBBBBB;
+    }
+
+    .spoiler:hover a,
+    .spoiler:active a,
+    .spoiler-shown a {
+        color: #2288CC;
+    }
+
+    .chat code,
+    .chat .spoiler:hover code,
+    .chat .spoiler:active code,
+    .chat .spoiler-shown code {
+        border: 1px solid #C0C0C0;
+        background: #EEEEEE;
+        color: black;
+        padding: 0 2px;
+    }
+
+    .chat .spoiler code {
+        border: 1px solid #CCCCCC;
+        background: #CCCCCC;
+        color: #CCCCCC;
+    }
+
+    .battle-log .rated {
+        padding: 3px 4px;
+    }
+
+    .battle-log .rated strong {
+        color: white;
+        background: #89A;
+        padding: 1px 4px;
+        border-radius: 4px;
+    }
+
+    .spacer {
+        margin-top: 0.5em;
+    }
+
+    .message-announce {
+        background: #6688AA;
+        color: white;
+        padding: 1px 4px 2px;
+    }
+
+    .message-announce a,
+    .broadcast-green a,
+    .broadcast-blue a,
+    .broadcast-red a {
+        color: #DDEEFF;
+    }
+
+    .broadcast-green {
+        background-color: #559955;
+        color: white;
+        padding: 2px 4px;
+    }
+
+    .broadcast-blue {
+        background-color: #6688AA;
+        color: white;
+        padding: 2px 4px;
+    }
+
+    .infobox {
+        border: 1px solid #6688AA;
+        padding: 2px 4px;
+    }
+
+    .infobox-limited {
+        max-height: 200px;
+        overflow: auto;
+        overflow-x: hidden;
+    }
+
+    .broadcast-red {
+        background-color: #AA5544;
+        color: white;
+        padding: 2px 4px;
+    }
+
+    .message-learn-canlearn {
+        font-weight: bold;
+        color: #228822;
+        text-decoration: underline;
+    }
+
+    .message-learn-cannotlearn {
+        font-weight: bold;
+        color: #CC2222;
+        text-decoration: underline;
+    }
+
+    .message-effect-weak {
+        font-weight: bold;
+        color: #CC2222;
+    }
+
+    .message-effect-resist {
+        font-weight: bold;
+        color: #6688AA;
+    }
+
+    .message-effect-immune {
+        font-weight: bold;
+        color: #666666;
+    }
+
+    .message-learn-list {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .message-throttle-notice,
+    .message-error {
+        color: #992222;
+    }
+
+    .message-overflow,
+    .chat small.message-overflow {
+        font-size: 0pt;
+    }
+
+    .message-overflow::before {
+        font-size: 9pt;
+        content: '...';
+    }
+
+    .subtle {
+        color: #3A4A66;
+    }
+</style>
+<div class="wrapper replay-wrapper" style="max-width:1180px;margin:0 auto">
+    <input type="hidden" name="replayid" value="unregisteredserver-gen8randombattle-320064" />
+    <div class="battle"></div>
+    <div class="battle-log"></div>
+    <div class="replay-controls"></div>
+    <div class="replay-controls-2"></div>
+    <h1 style="font-weight:normal;text-align:center"><strong>poke-env battle replay</strong><br />battle-gen9randombattle-2649311792<br /><a
+            href="http://pokemonshowdown.com/users/randomplayer1" class="subtle" target="_blank">influxobot</a>
+        vs. <a href="http://pokemonshowdown.com/users/randomplayer2" class="subtle"
+            target="_blank">Elite 4 Anubis</a></h1>
+    <script type="text/plain" class="battle-log-data">
+    >battle-gen9randombattle-2649311792
+|init|battle
+|title|influxobot vs. Elite 4 Anubis
+|j|☆influxobot
+|j|☆Elite 4 Anubis
+|gametype|singles
+|player|p1|influxobot|169|2101
+|player|p2|Elite 4 Anubis|102|2256
+|gen|9
+|tier|[Gen 9] Random Battle
+|rated|
+|rule|Species Clause: Limit one of each Pokémon
+|rule|HP Percentage Mod: HP is shown in percentages
+|rule|Sleep Clause Mod: Limit one foe put to sleep
+|rule|Illusion Level Mod: Illusion disguises the Pokémon's true level
+|
+|teamsize|p1|6
+|teamsize|p2|6
+|start
+|switch|p1a: Manaphy|Manaphy, L78|284/284
+|switch|p2a: Camerupt|Camerupt, L91, M|100/100
+|turn|1
+|inactive|Battle timer is ON: inactive players will automatically lose when time's up. (requested by influxobot)
+|inactive|Time left: 150 sec this turn | 150 sec total | 60 sec grace
+|
+|switch|p2a: Thundurus|Thundurus, L80, M|100/100
+|move|p1a: Manaphy|Ice Beam|p2a: Thundurus
+|-supereffective|p2a: Thundurus
+|-damage|p2a: Thundurus|49/100
+|
+|upkeep
+|turn|2
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Spidops|Spidops, L96, F|271/271
+|move|p2a: Thundurus|U-turn|p1a: Spidops
+|-damage|p1a: Spidops|223/271
+|
+|switch|p2a: Camerupt|Camerupt, L91, M|100/100|[from] U-turn
+|
+|upkeep
+|turn|3
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|-terastallize|p1a: Spidops|Ghost
+|move|p2a: Camerupt|Stealth Rock|p1a: Spidops
+|-sidestart|p1: influxobot|move: Stealth Rock
+|move|p1a: Spidops|Sticky Web|p2a: Camerupt
+|-sidestart|p2: Elite 4 Anubis|move: Sticky Web
+|
+|upkeep
+|turn|4
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Hydreigon|Hydreigon, L79, F|275/275
+|-damage|p1a: Hydreigon|241/275|[from] Stealth Rock
+|move|p2a: Camerupt|Earthquake|p1a: Hydreigon
+|-immune|p1a: Hydreigon|[from] ability: Levitate
+|
+|upkeep
+|turn|5
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p2a: Carbink|Carbink, L90|100/100
+|-activate|p2a: Carbink|move: Sticky Web
+|-fail|p2a: Carbink|unboost|[from] ability: Clear Body|[of] p2a: Carbink
+|move|p1a: Hydreigon|Dark Pulse|p2a: Carbink
+|-resisted|p2a: Carbink
+|-damage|p2a: Carbink|83/100
+|
+|-heal|p2a: Carbink|89/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Spidops|Spidops, L96, F, tera:Ghost|223/271
+|move|p2a: Carbink|Rock Polish|p2a: Carbink
+|-boost|p2a: Carbink|spe|2
+|
+|-heal|p2a: Carbink|95/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Carbink|Moonblast|p1a: Spidops
+|-damage|p1a: Spidops|162/271
+|move|p1a: Spidops|Toxic Spikes|p2a: Carbink
+|-sidestart|p2: Elite 4 Anubis|move: Toxic Spikes
+|
+|-heal|p2a: Carbink|100/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Carbink|Moonblast|p1a: Spidops
+|-damage|p1a: Spidops|95/271
+|move|p1a: Spidops|Toxic Spikes|p2a: Carbink
+|-sidestart|p2: Elite 4 Anubis|move: Toxic Spikes
+|
+|upkeep
+|turn|9
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Carbink|Iron Defense|p2a: Carbink
+|-boost|p2a: Carbink|def|2
+|move|p1a: Spidops|Circle Throw|p2a: Carbink
+|-damage|p2a: Carbink|95/100
+|drag|p2a: Groudon|Groudon, L72|100/100
+|-activate|p2a: Groudon|move: Sticky Web
+|-unboost|p2a: Groudon|spe|1
+|-status|p2a: Groudon|tox
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Groudon
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Groudon|94/100 tox|[from] psn
+|upkeep
+|turn|10
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Hydreigon|Hydreigon, L79, F|241/275
+|-damage|p1a: Hydreigon|207/275|[from] Stealth Rock
+|move|p2a: Groudon|Heat Crash|p1a: Hydreigon
+|-resisted|p1a: Hydreigon
+|-damage|p1a: Hydreigon|132/275
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Groudon|100/100 tox|[from] item: Leftovers
+|-damage|p2a: Groudon|88/100 tox|[from] psn
+|upkeep
+|turn|11
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Hydreigon|Dark Pulse|p2a: Groudon
+|-damage|p2a: Groudon|29/100 tox
+|move|p2a: Groudon|Stone Edge|p1a: Hydreigon|[miss]
+|-miss|p2a: Groudon|p1a: Hydreigon
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Groudon|35/100 tox|[from] item: Leftovers
+|-damage|p2a: Groudon|16/100 tox|[from] psn
+|upkeep
+|turn|12
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p2a: Carbink|Carbink, L90|95/100
+|-activate|p2a: Carbink|move: Sticky Web
+|-fail|p2a: Carbink|unboost|[from] ability: Clear Body|[of] p2a: Carbink
+|-status|p2a: Carbink|tox
+|move|p1a: Hydreigon|Dark Pulse|p2a: Carbink
+|-resisted|p2a: Carbink
+|-crit|p2a: Carbink
+|-damage|p2a: Carbink|66/100 tox
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Carbink|72/100 tox|[from] item: Leftovers
+|-damage|p2a: Carbink|66/100 tox|[from] psn
+|upkeep
+|turn|13
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Manaphy|Manaphy, L78|284/284
+|-damage|p1a: Manaphy|249/284|[from] Stealth Rock
+|move|p2a: Carbink|Moonblast|p1a: Manaphy
+|-damage|p1a: Manaphy|182/284
+|
+|-weather|none
+|-heal|p1a: Manaphy|199/284|[from] item: Leftovers
+|-heal|p2a: Carbink|72/100 tox|[from] item: Leftovers
+|-damage|p2a: Carbink|60/100 tox|[from] psn
+|upkeep
+|turn|14
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p2a: Groudon|Groudon, L72|16/100 tox
+|-activate|p2a: Groudon|move: Sticky Web
+|-unboost|p2a: Groudon|spe|1
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Groudon
+|move|p1a: Manaphy|Surf|p2a: Groudon
+|-supereffective|p2a: Groudon
+|-crit|p2a: Groudon
+|-damage|p2a: Groudon|0 fnt
+|faint|p2a: Groudon
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Manaphy|216/284|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Cramorant|Cramorant, L86, M|100/100
+|turn|15
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Manaphy|Tail Glow|p1a: Manaphy
+|-boost|p1a: Manaphy|spa|3
+|move|p2a: Cramorant|Defog|p1a: Manaphy
+|-unboost|p1a: Manaphy|evasion|1
+|-sideend|p1: influxobot|Stealth Rock|[from] move: Defog|[of] p2a: Cramorant
+|-sideend|p2: Elite 4 Anubis|Toxic Spikes|[from] move: Defog|[of] p2a: Cramorant
+|-sideend|p2: Elite 4 Anubis|Sticky Web|[from] move: Defog|[of] p2a: Cramorant
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Manaphy|233/284|[from] item: Leftovers
+|upkeep
+|turn|16
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Manaphy|Ice Beam|p2a: Cramorant
+|-damage|p2a: Cramorant|50/100
+|move|p2a: Cramorant|Brave Bird|p1a: Manaphy
+|-damage|p1a: Manaphy|124/284
+|-damage|p2a: Cramorant|37/100|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Manaphy|141/284|[from] item: Leftovers
+|upkeep
+|turn|17
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Manaphy|Ice Beam|p2a: Cramorant
+|-damage|p2a: Cramorant|0 fnt
+|faint|p2a: Cramorant
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Manaphy|158/284|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Thundurus|Thundurus, L80, M|49/100
+|turn|18
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Glastrier|Glastrier, L86|312/312
+|move|p2a: Thundurus|Thunderbolt|p1a: Glastrier
+|-damage|p1a: Glastrier|173/312
+|
+|-weather|none
+|upkeep
+|turn|19
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|-terastallize|p2a: Thundurus|Steel
+|move|p2a: Thundurus|Thunderbolt|p1a: Glastrier
+|-damage|p1a: Glastrier|43/312
+|move|p1a: Glastrier|Icicle Crash|p2a: Thundurus
+|-resisted|p2a: Thundurus
+|-damage|p2a: Thundurus|21/100
+|
+|upkeep
+|turn|20
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Thundurus|Thunderbolt|p1a: Glastrier
+|-damage|p1a: Glastrier|0 fnt
+|faint|p1a: Glastrier
+|
+|upkeep
+|inactive|Time left: 150 sec this turn | 150 sec total | 5 sec grace
+|
+|switch|p1a: Spidops|Spidops, L96, F, tera:Ghost|95/271
+|turn|21
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Entei|Entei, L78|307/307
+|move|p2a: Thundurus|Thunderbolt|p1a: Entei
+|-crit|p1a: Entei
+|-damage|p1a: Entei|39/307
+|
+|upkeep
+|turn|22
+|inactive|Time left: 150 sec this turn | 150 sec total
+|inactive|Elite 4 Anubis has 120 seconds left.
+|inactive|Elite 4 Anubis has 90 seconds left.
+|
+|switch|p2a: Carbink|Carbink, L90|60/100 tox
+|move|p1a: Entei|Extreme Speed|p2a: Carbink
+|-resisted|p2a: Carbink
+|-damage|p2a: Carbink|50/100 tox
+|
+|-heal|p2a: Carbink|56/100 tox|[from] item: Leftovers
+|-damage|p2a: Carbink|50/100 tox|[from] psn
+|upkeep
+|turn|23
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Entei|Extreme Speed|p2a: Carbink
+|-resisted|p2a: Carbink
+|-damage|p2a: Carbink|39/100 tox
+|move|p2a: Carbink|Moonblast|p1a: Entei
+|-resisted|p1a: Entei
+|-damage|p1a: Entei|0 fnt
+|faint|p1a: Entei
+|
+|-heal|p2a: Carbink|45/100 tox|[from] item: Leftovers
+|-damage|p2a: Carbink|33/100 tox|[from] psn
+|upkeep
+|inactive|Time left: 150 sec this turn | 150 sec total | 5 sec grace
+|
+|switch|p1a: Spidops|Spidops, L96, F, tera:Ghost|95/271
+|turn|24
+|inactive|Time left: 150 sec this turn | 150 sec total
+|inactive|Elite 4 Anubis has 90 seconds left.
+|
+|move|p2a: Carbink|Moonblast|p1a: Spidops
+|-damage|p1a: Spidops|35/271
+|move|p1a: Spidops|Sticky Web|p2a: Carbink
+|-sidestart|p2: Elite 4 Anubis|move: Sticky Web
+|
+|-heal|p2a: Carbink|39/100 tox|[from] item: Leftovers
+|-damage|p2a: Carbink|21/100 tox|[from] psn
+|upkeep
+|turn|25
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Manaphy|Manaphy, L78|158/284
+|move|p2a: Carbink|Moonblast|p1a: Manaphy
+|-damage|p1a: Manaphy|91/284
+|
+|-heal|p1a: Manaphy|108/284|[from] item: Leftovers
+|-heal|p2a: Carbink|27/100 tox|[from] item: Leftovers
+|-damage|p2a: Carbink|3/100 tox|[from] psn
+|upkeep
+|turn|26
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Manaphy|Tail Glow|p1a: Manaphy
+|-boost|p1a: Manaphy|spa|3
+|move|p2a: Carbink|Moonblast|p1a: Manaphy
+|-damage|p1a: Manaphy|35/284
+|-unboost|p1a: Manaphy|spa|1
+|
+|-heal|p1a: Manaphy|52/284|[from] item: Leftovers
+|-heal|p2a: Carbink|9/100 tox|[from] item: Leftovers
+|-damage|p2a: Carbink|0 fnt|[from] psn
+|faint|p2a: Carbink
+|upkeep
+|
+|switch|p2a: Thundurus|Thundurus, L80, M, tera:Steel|21/100
+|-activate|p2a: Thundurus|move: Sticky Web
+|-unboost|p2a: Thundurus|spe|1
+|-ability|p2a: Thundurus|Defiant|boost
+|-boost|p2a: Thundurus|atk|2
+|turn|27
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Manaphy|Surf|p2a: Thundurus
+|-damage|p2a: Thundurus|0 fnt
+|faint|p2a: Thundurus
+|
+|-heal|p1a: Manaphy|69/284|[from] item: Leftovers
+|upkeep
+|
+|switch|p2a: Lokix|Lokix, L82, F|100/100
+|-activate|p2a: Lokix|move: Sticky Web
+|-unboost|p2a: Lokix|spe|1
+|turn|28
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Clawitzer|Clawitzer, L87, M|265/265
+|move|p2a: Lokix|First Impression|p1a: Clawitzer
+|-damage|p1a: Clawitzer|152/265
+|-damage|p2a: Lokix|91/100|[from] item: Life Orb
+|
+|upkeep
+|turn|29
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Clawitzer|U-turn|p2a: Lokix
+|-supereffective|p2a: Lokix
+|-damage|p2a: Lokix|51/100
+|inactive|Time left: 150 sec this turn | 150 sec total | 5 sec grace
+|
+|switch|p1a: Hydreigon|Hydreigon, L79, F|132/275|[from] U-turn
+|move|p2a: Lokix|Leech Life|p1a: Hydreigon
+|-supereffective|p1a: Hydreigon
+|-damage|p1a: Hydreigon|0 fnt
+|-heal|p2a: Lokix|78/100|[from] drain|[of] p1a: Hydreigon
+|faint|p1a: Hydreigon
+|-damage|p2a: Lokix|68/100|[from] item: Life Orb
+|
+|upkeep
+|inactive|Time left: 150 sec this turn | 150 sec total | 10 sec grace
+|
+|switch|p1a: Clawitzer|Clawitzer, L87, M|152/265
+|turn|30
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p1a: Clawitzer|Water Pulse|p2a: Lokix
+|-damage|p2a: Lokix|2/100
+|move|p2a: Lokix|Leech Life|p1a: Clawitzer
+|-damage|p1a: Clawitzer|51/265
+|-heal|p2a: Lokix|22/100|[from] drain|[of] p1a: Clawitzer
+|-damage|p2a: Lokix|12/100|[from] item: Life Orb
+|
+|upkeep
+|turn|31
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p1a: Manaphy|Manaphy, L78|69/284
+|move|p2a: Lokix|Sucker Punch||[still]
+|-fail|p2a: Lokix
+|
+|-heal|p1a: Manaphy|86/284|[from] item: Leftovers
+|upkeep
+|turn|32
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Lokix|Sucker Punch|p1a: Manaphy
+|-damage|p1a: Manaphy|0 fnt
+|faint|p1a: Manaphy
+|-damage|p2a: Lokix|2/100|[from] item: Life Orb
+|
+|upkeep
+|inactive|Time left: 150 sec this turn | 150 sec total | 5 sec grace
+|
+|switch|p1a: Spidops|Spidops, L96, F, tera:Ghost|35/271
+|turn|33
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p2a: Camerupt|Camerupt, L91, M|100/100
+|-activate|p2a: Camerupt|move: Sticky Web
+|-unboost|p2a: Camerupt|spe|1
+|move|p1a: Spidops|Circle Throw|p2a: Camerupt
+|-damage|p2a: Camerupt|63/100
+|drag|p2a: Lokix|Lokix, L82, F|2/100
+|-activate|p2a: Lokix|move: Sticky Web
+|-unboost|p2a: Lokix|spe|1
+|
+|upkeep
+|turn|34
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|switch|p2a: Camerupt|Camerupt, L91, M|63/100
+|-activate|p2a: Camerupt|move: Sticky Web
+|-unboost|p2a: Camerupt|spe|1
+|move|p1a: Spidops|Knock Off|p2a: Camerupt
+|-damage|p2a: Camerupt|0 fnt
+|-enditem|p2a: Camerupt|Leftovers|[from] move: Knock Off|[of] p1a: Spidops
+|faint|p2a: Camerupt
+|
+|upkeep
+|
+|switch|p2a: Lokix|Lokix, L82, F|2/100
+|-activate|p2a: Lokix|move: Sticky Web
+|-unboost|p2a: Lokix|spe|1
+|turn|35
+|inactive|Time left: 150 sec this turn | 150 sec total
+|
+|move|p2a: Lokix|Leech Life|p1a: Spidops
+|-resisted|p1a: Spidops
+|-damage|p1a: Spidops|0 fnt
+|-heal|p2a: Lokix|10/100|[from] drain|[of] p1a: Spidops
+|faint|p1a: Spidops
+|-damage|p2a: Lokix|0 fnt|[from] item: Life Orb
+|faint|p2a: Lokix
+|
+|win|influxobot
+|raw|influxobot's rating: 2101 &rarr; <strong>2129</strong><br />(+28 for winning)
+|raw|Elite 4 Anubis's rating: 2256 &rarr; <strong>2228</strong><br />(-28 for losing)
+|deinit
+    </script>
+</div>
+
+<div class="battle-log battle-log-inline" style="display:none"></div>
+
+<script>
+    let daily = Math.floor(Date.now() / 1000 / 60 / 60 / 24); document.write('<script src="https://play.pokemonshowdown.com/js/replay-embed.js?version' + daily + '"></' + 'script>');
+</script>
+
+<p style="text-align:center"> Replay created by <a href="https://github.com/hsahovic/poke-env">poke-env</a>, with code from <a
+        href="https://github.com/smogon/pokemon-showdown"> pokemon-showdown</a>. If something goes wrong, don't hesitate
+    to open an <a href="https://github.com/hsahovic/poke-env/issues">issue!</a></p>
