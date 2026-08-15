@@ -5,81 +5,173 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <!-- Moving the site? The URL below is hardcoded in the canonical link, the og and
-     twitter tags, and the JSON-LD. sitemap.xml and robots.txt have it too. -->
-<title>Laplace: a Pokémon Showdown battle AI at 2137 Elo</title>
-<meta name="description" content="Laplace is a Gen 9 Random Battle bot for Pokémon Showdown that peaked at 2137 Elo and rank 447 in the world. It samples the opponent's hidden set, runs Monte-Carlo Tree Search across every world it might be in, and plays a mixed strategy at the root.">
+     twitter tags, and the JSON-LD. sitemap.xml, robots.txt, 404.html,
+     site.webmanifest and the four files in replays/ have it too. -->
+<title>Laplace — a Pokémon Showdown AI at 2137 Elo | Gen 9 Random Battle</title>
+<meta name="description" content="Laplace is an open-source Pokémon Showdown AI that peaked at 2137 Elo and rank 447 worldwide in Gen 9 Random Battle, using determinized Monte-Carlo Tree Search.">
 <link rel="canonical" href="https://influxtion.github.io/laplace/">
 <meta name="author" content="Jayden Shin">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#eaeef3">
+<meta name="color-scheme" content="light">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Laplace">
-<meta property="og:title" content="Laplace: a Pokémon Showdown battle AI at 2137 Elo">
-<meta property="og:description" content="A Gen 9 Random Battle bot that peaked at 2137 Elo and rank 447 worldwide, built on determinized search over the opponent's hidden set.">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Laplace — a Pokémon Showdown AI at 2137 Elo">
+<meta property="og:description" content="An open-source Gen 9 Random Battle bot that peaked at 2137 Elo and rank 447 worldwide, built on determinized search over the opponent's hidden set.">
 <meta property="og:url" content="https://influxtion.github.io/laplace/">
 <meta property="og:image" content="https://influxtion.github.io/laplace/assets/og.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Laplace, a Pokémon Showdown battle AI, 2137 peak Elo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Laplace: a Pokémon Showdown battle AI at 2137 Elo">
-<meta name="twitter:description" content="A Gen 9 Random Battle bot that peaked at 2137 Elo and rank 447 worldwide, built on determinized search.">
+<meta name="twitter:title" content="Laplace — a Pokémon Showdown AI at 2137 Elo">
+<meta name="twitter:description" content="An open-source Gen 9 Random Battle bot that peaked at 2137 Elo and rank 447 worldwide, built on determinized search.">
 <meta name="twitter:image" content="https://influxtion.github.io/laplace/assets/og.png">
+<meta name="twitter:image:alt" content="Laplace, a Pokémon Showdown battle AI, 2137 peak Elo">
 
-<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="icon" href="assets/favicon.png" type="image/png" sizes="128x128">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="manifest" href="site.webmanifest">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 
+<!-- Largest element above the fold, so start it before the CSS finishes. -->
+<link rel="preload" as="image" href="assets/sprites/back/lapras.gif" fetchpriority="high">
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "SoftwareSourceCode",
+      "@type": "Person",
+      "@id": "https://influxtion.github.io/laplace/#author",
+      "name": "Jayden Shin",
+      "alternateName": "influxtion",
+      "url": "https://jayden-shin.vercel.app/",
+      "email": "j86shin@uwaterloo.ca",
+      "image": "https://influxtion.github.io/laplace/assets/author.jpg",
+      "jobTitle": "Software Engineering student",
+      "knowsAbout": [
+        "Game-playing artificial intelligence",
+        "Monte-Carlo Tree Search",
+        "Imperfect-information games",
+        "Competitive Pokémon"
+      ],
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Waterloo",
+        "url": "https://uwaterloo.ca/"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/jayden-shin/",
+        "https://github.com/influxtion",
+        "https://jayden-shin.vercel.app/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://influxtion.github.io/laplace/#website",
       "name": "Laplace",
-      "alternateName": "Laplace Pokémon Showdown AI",
+      "alternateName": ["Laplace Pokémon Showdown AI", "Laplace Pokemon Showdown AI"],
+      "url": "https://influxtion.github.io/laplace/",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://influxtion.github.io/laplace/#author" },
+      "about": { "@id": "https://influxtion.github.io/laplace/#software" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://influxtion.github.io/laplace/#software",
+      "name": "Laplace",
+      "alternateName": [
+        "Laplace Pokémon Showdown AI",
+        "Laplace Pokemon Showdown AI",
+        "Laplace Pokémon Showdown bot",
+        "Laplace Pokemon Showdown bot"
+      ],
       "description": "A Gen 9 Random Battle AI for Pokémon Showdown. It samples complete opponent teams consistent with everything revealed so far, runs Monte-Carlo Tree Search over each sampled world with a Rust battle engine, pools the results, vetoes known blunders, and plays a mixed strategy at the root. Peaked at 2137 Elo and rank 447 on the live ladder.",
       "url": "https://influxtion.github.io/laplace/",
+      "image": "https://influxtion.github.io/laplace/assets/og.png",
       "codeRepository": "https://github.com/influxtion/Pokemon-Showdown-AI",
       "programmingLanguage": ["Python", "Rust"],
       "runtimePlatform": "Python 3.12",
       "applicationCategory": "GameApplication",
-      "author": {
-        "@type": "Person",
-        "name": "Jayden Shin",
-        "alternateName": "influxtion",
-        "url": "https://jayden-shin.vercel.app/",
-        "email": "j86shin@uwaterloo.ca",
-        "affiliation": {
-          "@type": "CollegeOrUniversity",
-          "name": "University of Waterloo"
-        },
-        "sameAs": [
-          "https://www.linkedin.com/in/jayden-shin/",
-          "https://github.com/influxtion"
-        ]
-      },
-      "keywords": "Pokémon Showdown, battle AI, Monte-Carlo Tree Search, determinization, imperfect information, Random Battle, poke-engine, poke-env"
+      "operatingSystem": "Linux, macOS, Windows",
+      "isAccessibleForFree": true,
+      "author": { "@id": "https://influxtion.github.io/laplace/#author" },
+      "maintainer": { "@id": "https://influxtion.github.io/laplace/#author" },
+      "about": [
+        { "@type": "Thing", "name": "Pokémon Showdown", "sameAs": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Showdown" },
+        { "@type": "Thing", "name": "Monte Carlo tree search", "sameAs": "https://en.wikipedia.org/wiki/Monte_Carlo_tree_search" },
+        { "@type": "Thing", "name": "Imperfect information", "sameAs": "https://en.wikipedia.org/wiki/Perfect_information" }
+      ],
+      "keywords": "Pokémon Showdown AI, Pokemon Showdown bot, competitive Pokémon AI, battle AI, Monte-Carlo Tree Search, MCTS, determinization, imperfect information, Gen 9 Random Battle, poke-engine, poke-env",
+      "citation": [
+        { "@type": "SoftwareSourceCode", "name": "poke-engine", "codeRepository": "https://github.com/pmariglia/poke-engine" },
+        { "@type": "SoftwareSourceCode", "name": "poke-env", "codeRepository": "https://github.com/hsahovic/poke-env" },
+        { "@type": "SoftwareSourceCode", "name": "Foul Play", "codeRepository": "https://github.com/pmariglia/foul-play" }
+      ]
     },
     {
-      "@type": "WebSite",
-      "name": "Laplace",
-      "url": "https://influxtion.github.io/laplace/"
+      "@type": ["WebPage", "TechArticle"],
+      "@id": "https://influxtion.github.io/laplace/#webpage",
+      "url": "https://influxtion.github.io/laplace/",
+      "name": "Laplace — a Pokémon Showdown AI at 2137 Elo",
+      "headline": "A competitive Pokémon bot at the top of the human ladder",
+      "description": "Laplace is an open-source Pokémon Showdown AI that peaked at 2137 Elo and rank 447 worldwide in Gen 9 Random Battle, using determinized Monte-Carlo Tree Search.",
+      "inLanguage": "en",
+      "datePublished": "2026-08-09",
+      "dateModified": "2026-08-15",
+      "isPartOf": { "@id": "https://influxtion.github.io/laplace/#website" },
+      "about": { "@id": "https://influxtion.github.io/laplace/#software" },
+      "mainEntity": { "@id": "https://influxtion.github.io/laplace/#software" },
+      "author": { "@id": "https://influxtion.github.io/laplace/#author" },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://influxtion.github.io/laplace/assets/og.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "Laplace, a Pokémon Showdown battle AI, 2137 peak Elo"
+      },
+      "proficiencyLevel": "Expert",
+      "dependencies": "Python 3.12, poke-engine (Rust), poke-env, PyTorch"
     },
     {
       "@type": "FAQPage",
+      "@id": "https://influxtion.github.io/laplace/#faq",
+      "url": "https://influxtion.github.io/laplace/#faq",
+      "name": "Laplace FAQ",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://influxtion.github.io/laplace/#webpage" },
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Laplace?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Laplace is an open-source AI that plays Gen 9 Random Battle on Pokémon Showdown. It reads the visible half of the board, samples complete opponent teams that are still possible, searches each of those worlds with a Rust battle engine, and plays a mixed strategy over the moves that survive. It peaked at 2137 Elo and rank 447 worldwide."
+          }
+        },
         {
           "@type": "Question",
           "name": "How strong is Laplace on the Pokémon Showdown ladder?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Laplace peaked at 2137 Elo with roughly 81 GXE on the live Gen 9 Random Battle ladder, reaching rank 447 worldwide. That is the top 1% of active rated players, where opponents are strong humans rather than other bots."
+            "text": "Laplace peaked at 2137 Elo with roughly 81 GXE on the live Gen 9 Random Battle ladder, reaching rank 447 worldwide. That is the top 1% of active rated players, where opponents are strong humans rather than other bots. Across the archived run it went 396-332 over 728 rated games, and 46% across 163 games against opponents rated 2000 and above."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an AI beat human players at competitive Pokémon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At the top of the ladder, yes. Laplace's opponents above 2000 Elo are strong humans, and it wins 46% of those games while sitting in the top 1% of rated players overall. The hard parts are not tactical: the board is half hidden, both players commit at the same time, and damage rolls make even a known position branch on chance."
           }
         },
         {
@@ -97,6 +189,48 @@
             "@type": "Answer",
             "text": "Only narrowly. A small value network with 368 hand-built features, trained on self-play to predict the winner at about 70% accuracy, re-ranks near-tied candidates on roughly 5 to 10% of turns. Everything else is search."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Laplace built on?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Python 3.12 for the agent, poke-env for the Showdown connection and the observable game state, poke-engine (a fast Rust Gen 9 engine) for the search, and PyTorch for the value head. Foul Play is the prior work the search design starts from."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is it called Laplace?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two reasons. Lapras is called ラプラス (Rapurasu, Laplace) in Japanese. And Laplace's demon is the idea of something that could predict the future if it knew the complete state of the world, which is exactly the thing this bot cannot do and has to approximate by sampling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Laplace open source, and can I run it myself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The source is on GitHub at github.com/influxtion/Pokemon-Showdown-AI and it runs locally against a Pokémon Showdown server. A hosted instance you can challenge from the browser is in development."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://influxtion.github.io/laplace/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Laplace",
+          "item": "https://influxtion.github.io/laplace/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Replays",
+          "item": "https://influxtion.github.io/laplace/#replays"
         }
       ]
     }
@@ -113,12 +247,13 @@
       <img src="assets/sprites/icon/lapras.png" alt="" width="26" height="26">
       Laplace
     </a>
-    <nav class="nav">
+    <nav class="nav" aria-label="Primary">
       <a href="#overview">Overview</a>
       <a href="#how">How it works</a>
       <a href="#engineering">Engineering</a>
       <a href="#replays">Replays</a>
       <a href="#play">Play</a>
+      <a href="#faq">FAQ</a>
       <a href="#author">Author</a>
       <a class="ghost" href="https://github.com/influxtion/Pokemon-Showdown-AI" target="_blank" rel="noopener">Source</a>
     </nav>
@@ -498,17 +633,22 @@
 
     <div class="replay-grid" id="replay-grid" data-reveal>
       <noscript>
-        <p class="muted">
-          The animated previews need JavaScript. The full replays still work:
-          <a href="replays/won-battle-gen9randombattle-2644166378.html">vs schleeby</a>,
-          <a href="replays/won-battle-gen9randombattle-2649311792.html">vs Elite 4 Anubis</a>,
-          <a href="replays/won-battle-gen9randombattle-2658612332.html">vs BCena</a>,
-          <a href="replays/won-battle-gen9randombattle-2649318757.html">vs aalmeida.aamanda</a>.
-        </p>
+        <p class="muted">The animated previews need JavaScript. The full replays are linked below.</p>
       </noscript>
     </div>
 
-    <p class="muted mono" style="margin-top:26px; font-size:11.5px; letter-spacing:.05em" data-reveal>
+    <!-- The cards above are built by JS, so their links only exist after render.
+         This list is in the HTML so crawlers reach the four replay pages either
+         way, with anchor text that says what each game is. -->
+    <p class="muted replay-index" data-reveal>
+      Full Showdown replays:
+      <a href="replays/won-battle-gen9randombattle-2644166378.html">Laplace vs schleeby (2308 Elo)</a>,
+      <a href="replays/won-battle-gen9randombattle-2649311792.html">Laplace vs Elite 4 Anubis (2256 Elo)</a>,
+      <a href="replays/won-battle-gen9randombattle-2658612332.html">Laplace vs BCena (2171 Elo)</a>,
+      <a href="replays/won-battle-gen9randombattle-2649318757.html">Laplace vs aalmeida.aamanda (2176 Elo)</a>.
+    </p>
+
+    <p class="muted mono" style="margin-top:14px; font-size:11.5px; letter-spacing:.05em" data-reveal>
       Record across the archived run: <span style="color:var(--ink)">396-332</span> over 728 rated games ·
       <span style="color:var(--ink)">46%</span> across 163 games against opponents rated 2000 and above ·
       highest-rated opponent beaten: <span style="color:var(--warm)">2308</span>
@@ -536,7 +676,7 @@
         </div>
       </div>
       <div class="play-side">
-        <h4 class="mono" style="font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--fg-3); margin:0 0 16px">Status</h4>
+        <h3 class="mono" style="font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--fg-3); margin:0 0 16px">Status</h3>
         <ul class="checklist">
           <li class="done"><span class="mk">✓</span> Ladder client, shipped config</li>
           <li class="done"><span class="mk">✓</span> Live per-turn analysis view</li>
@@ -544,6 +684,106 @@
           <li><span class="mk">·</span> Persistent hosted instance</li>
           <li><span class="mk">·</span> Browser challenge flow</li>
         </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ faq -->
+<!-- These questions and answers are the ones in the FAQPage block in <head>.
+     Google will not use that markup unless the same text is visible here, so if
+     you edit one, edit the other. -->
+<section class="section" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="shead" data-reveal>
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-h">Common questions.</h2>
+      </div>
+      <div>
+        <p class="lede">
+          The things people ask most often about the bot, its rating, and what is actually
+          doing the work underneath.
+        </p>
+      </div>
+    </div>
+
+    <div class="faq" data-reveal>
+      <div class="qa">
+        <h3>What is Laplace?</h3>
+        <p>
+          Laplace is an open-source AI that plays Gen 9 Random Battle on Pokémon Showdown. It
+          reads the visible half of the board, samples complete opponent teams that are still
+          possible, searches each of those worlds with a Rust battle engine, and plays a mixed
+          strategy over the moves that survive. It peaked at 2137 Elo and rank 447 worldwide.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>How strong is Laplace on the Pokémon Showdown ladder?</h3>
+        <p>
+          Laplace peaked at 2137 Elo with roughly 81 GXE on the live Gen 9 Random Battle ladder,
+          reaching rank 447 worldwide. That is the top 1% of active rated players, where
+          opponents are strong humans rather than other bots. Across the archived run it went
+          396-332 over 728 rated games, and 46% across 163 games against opponents rated 2000
+          and above.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>Can an AI beat human players at competitive Pokémon?</h3>
+        <p>
+          At the top of the ladder, yes. Laplace's opponents above 2000 Elo are strong humans,
+          and it wins 46% of those games while sitting in the top 1% of rated players overall.
+          The hard parts are not tactical: the board is half hidden, both players commit at the
+          same time, and damage rolls make even a known position branch on chance.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>How does Laplace handle hidden information?</h3>
+        <p>
+          It determinizes. Each turn it samples eight complete opponent teams, covering item,
+          ability, moves and Tera type, drawn from real Random Battle usage counts and filtered
+          against everything revealed so far. That filter includes Choice locks inferred from
+          move history and Choice Scarf verdicts read off turn order.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>Does Laplace use a neural network?</h3>
+        <p>
+          Only narrowly. A small value network with 368 hand-built features, trained on
+          self-play to predict the winner at about 70% accuracy, re-ranks near-tied candidates
+          on roughly 5 to 10% of turns. Everything else is search.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>What is Laplace built on?</h3>
+        <p>
+          Python 3.12 for the agent,
+          <a href="https://github.com/hsahovic/poke-env" target="_blank" rel="noopener">poke-env</a>
+          for the Showdown connection and the observable game state,
+          <a href="https://github.com/pmariglia/poke-engine" target="_blank" rel="noopener">poke-engine</a>
+          (a fast Rust Gen 9 engine) for the search, and PyTorch for the value head.
+          <a href="https://github.com/pmariglia/foul-play" target="_blank" rel="noopener">Foul Play</a>
+          is the prior work the search design starts from.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>Why is it called Laplace?</h3>
+        <p>
+          Two reasons. Lapras is called <span class="mono">ラプラス</span> (Rapurasu, Laplace) in
+          Japanese. And Laplace's demon is the idea of something that could predict the future
+          if it knew the complete state of the world, which is exactly the thing this bot cannot
+          do and has to approximate by sampling.
+        </p>
+      </div>
+      <div class="qa">
+        <h3>Is Laplace open source, and can I run it myself?</h3>
+        <p>
+          Yes. The source is on GitHub at
+          <a href="https://github.com/influxtion/Pokemon-Showdown-AI" target="_blank" rel="noopener">github.com/influxtion/Pokemon-Showdown-AI</a>
+          and it runs locally against a Pokémon Showdown server. A
+          <a href="#play">hosted instance</a> you can challenge from the browser is in
+          development.
+        </p>
       </div>
     </div>
   </div>
@@ -590,16 +830,17 @@
       </p>
     </div>
     <div>
-      <h4>Project</h4>
+      <h3>Project</h3>
       <ul>
         <li><a href="https://github.com/influxtion/Pokemon-Showdown-AI" target="_blank" rel="noopener">Source on GitHub</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#engineering">Engineering</a></li>
         <li><a href="#replays">Replays</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul>
     </div>
     <div>
-      <h4>Built on</h4>
+      <h3>Built on</h3>
       <ul>
         <li><a href="https://pokemonshowdown.com/" target="_blank" rel="noopener">Pokémon Showdown</a></li>
         <li><a href="https://github.com/pmariglia/poke-engine" target="_blank" rel="noopener">poke-engine</a></li>

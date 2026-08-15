@@ -863,6 +863,27 @@ code, .mono { font-family: var(--mono); }
   .play-copy { padding: 28px 22px; }
 }
 
+.replay-index { margin: 26px 0 0; font-size: 14px; }
+.replay-index a { white-space: nowrap; }
+
+/* --------------------------------------------------------------------- faq */
+
+.faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.qa { background: var(--bg-1); padding: 26px 24px; }
+.qa h3 { margin-bottom: 9px; font-size: 16.5px; }
+.qa p { color: var(--fg-2); font-size: 14.5px; margin: 0; line-height: 1.6; }
+
+@media (max-width: 860px) { .faq { grid-template-columns: minmax(0, 1fr); } }
+
 /* ------------------------------------------------------------------ author */
 
 .author {
@@ -923,7 +944,7 @@ code, .mono { font-family: var(--mono); }
   color: var(--fg-2);
 }
 .foot-in { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 40px; }
-.foot h4 {
+.foot h3 {
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: .14em;

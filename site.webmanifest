@@ -1,0 +1,19 @@
+{
+  "name": "Laplace — a Pokémon Showdown AI",
+  "short_name": "Laplace",
+  "description": "An open-source Pokémon Showdown AI that peaked at 2137 Elo and rank 447 worldwide in Gen 9 Random Battle.",
+  "start_url": "/laplace/",
+  "scope": "/laplace/",
+  "display": "standalone",
+  "background_color": "#eaeef3",
+  "theme_color": "#eaeef3",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "assets/favicon.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

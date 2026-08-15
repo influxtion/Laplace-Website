@@ -1,9 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
   <url>
     <loc>https://influxtion.github.io/laplace/</loc>
-    <lastmod>2026-08-09</lastmod>
+    <lastmod>2026-08-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://influxtion.github.io/laplace/assets/og.png</image:loc>
+      <image:title>Laplace, a Pokémon Showdown battle AI</image:title>
+      <image:caption>Laplace, a Gen 9 Random Battle AI for Pokémon Showdown, 2137 peak Elo</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://influxtion.github.io/laplace/assets/author.jpg</image:loc>
+      <image:title>Jayden Shin</image:title>
+      <image:caption>Jayden Shin, author of Laplace</image:caption>
+    </image:image>
   </url>
+
+  <url>
+    <loc>https://influxtion.github.io/laplace/replays/won-battle-gen9randombattle-2644166378.html</loc>
+    <lastmod>2026-08-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://influxtion.github.io/laplace/replays/won-battle-gen9randombattle-2649311792.html</loc>
+    <lastmod>2026-08-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://influxtion.github.io/laplace/replays/won-battle-gen9randombattle-2658612332.html</loc>
+    <lastmod>2026-08-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://influxtion.github.io/laplace/replays/won-battle-gen9randombattle-2649318757.html</loc>
+    <lastmod>2026-08-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
 </urlset>

@@ -1,3 +1,10 @@
+# https://influxtion.github.io/laplace/
+# Everything here is public. Search crawlers and AI answer engines are both
+# welcome, since being cited by either is the point of the site.
+#
+# Nothing is disallowed on purpose: the sprites and stylesheets have to stay
+# fetchable or Googlebot cannot render the page it is trying to index.
+
 User-agent: *
 Allow: /
 
