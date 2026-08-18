@@ -5,14 +5,14 @@ Pokémon Showdown. The bot itself lives in a separate repo. This one is just the
 that explains it.
 
 That is the whole purpose of this site. Someone lands on it and comes away knowing
-what the bot is, how good it got (2227 Elo, rank 138), and roughly how it decides
+what the bot is, how good it got (2231 Elo, rank 150), and roughly how it decides
 what to do each turn. There are four real games from the ladder animated on the page
 so you can watch it play without installing anything, and links to the source if you
 want the actual code.
 
-Three of those four are wins. The fourth is the game it played at the 2227 peak, which
-it lost. It is on the page on purpose: the peak is the site's headline number, and that
-game is the evidence for it.
+Three of those four are wins. The fourth is the game it played at 2227, just shy of the peak, which
+it lost. It is on the page on purpose: the top of the ladder is the site's headline
+number, and that game is what it looks like up there.
 
 ## Running it
 
