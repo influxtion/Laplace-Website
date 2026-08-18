@@ -699,6 +699,7 @@ code, .mono { font-family: var(--mono); }
   text-transform: uppercase;
   font-size: 10.5px;
 }
+.replay-head .res.lost { color: var(--bad); }
 
 .field {
   position: relative;

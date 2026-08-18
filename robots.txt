@@ -1,4 +1,4 @@
-# https://influxtion.github.io/laplace/
+# https://trylaplaceai.com/
 # Everything here is public. Search crawlers and AI answer engines are both
 # welcome, since being cited by either is the point of the site.
 #
@@ -8,4 +8,43 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://influxtion.github.io/laplace/sitemap.xml
+# Named explicitly because several of these default to "no" when a site says
+# nothing, and a citation from an answer engine is worth as much here as a
+# blue link.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+Sitemap: https://trylaplaceai.com/sitemap.xml

@@ -47,19 +47,24 @@
   /* ------------------------------------------------------------ count-up */
 
   function countUp(el) {
-    var target = parseInt(el.getAttribute("data-count"), 10);
+    var raw = el.getAttribute("data-count");
+    var target = parseFloat(raw);
     if (isNaN(target)) return;
-    if (reduced) { el.textContent = String(target); return; }
+    // GXE is a decimal, so count in whatever precision the attribute was written in
+    var dot = raw.indexOf(".");
+    var places = dot === -1 ? 0 : raw.length - dot - 1;
+    function show(v) { el.textContent = v.toFixed(places); }
+    if (reduced) { show(target); return; }
     var dur = 1050, t0 = null;
     function frame(ts) {
       if (t0 === null) t0 = ts;
       var p = Math.min((ts - t0) / dur, 1);
       // easeOutExpo, so it shoots up and then lands exactly on the real number
       var e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-      el.textContent = String(Math.round(target * e));
+      show(target * e);
       if (p < 1) requestAnimationFrame(frame);
     }
-    el.textContent = "0";
+    show(0);
     requestAnimationFrame(frame);
   }
 

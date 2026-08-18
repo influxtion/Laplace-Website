@@ -38,6 +38,7 @@
 
   function buildCard(r) {
     var foeSide = r.me === "p1" ? "p2" : "p1";
+    var lost = r.result === "Loss";
 
     // build each side's roster in the order they first got sent out
     var roster = { p1: [], p2: [] };
@@ -54,7 +55,7 @@
       '<span class="vs">Laplace <span style="color:var(--fg-3)">vs</span> ' + esc(r.oppName) + "</span>" +
       '<span class="elo">' + r.oppRating + " Elo</span>" +
       "<span>" + r.turns + " turns</span>" +
-      '<span class="res">Win</span>';
+      '<span class="res' + (lost ? " lost" : "") + '">' + (lost ? "Loss" : "Win") + "</span>";
     card.appendChild(head);
 
     var field = el("div", "field");
@@ -94,7 +95,8 @@
     link.href = "replays/" + r.file;
     link.target = "_blank";
     link.rel = "noopener";
-    link.setAttribute("aria-label", "Open the full Showdown replay against " + r.oppName);
+    link.setAttribute("aria-label",
+      "Open the full Showdown replay of Laplace versus " + r.oppName + " at " + r.oppRating + " Elo");
     foot.appendChild(link);
     card.appendChild(foot);
 
@@ -186,7 +188,10 @@
         this.setHp(e.s, e.hp);
         slot.classList.add("hit");
         setTimeout(function () { slot.classList.remove("hit"); }, 320);
-        if (e.src) this.say(slot.querySelector(".nm").textContent + " was hurt by " + e.src + ".");
+        if (e.src) {
+          this.say(slot.querySelector(".nm").textContent + " was hurt by " +
+                   e.src.replace(/^(item|ability|move): /, "") + ".");
+        }
         return TIMING.dmg;
 
       case "heal":
@@ -218,7 +223,9 @@
     if (!this.running) return;
 
     if (this.i >= this.r.events.length) {
-      this.say("Laplace wins in " + this.r.turns + " turns against " + this.r.oppRating + " Elo.");
+      this.say(this.r.result === "Loss"
+        ? "Laplace loses in " + this.r.turns + " turns at its " + this.r.myRating + " Elo peak."
+        : "Laplace wins in " + this.r.turns + " turns against " + this.r.oppRating + " Elo.");
       var self = this;
       this.timer = setTimeout(function () {
         self.reset();
